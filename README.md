@@ -32,3 +32,5 @@ All graphs are represented on Fin n. OneCycle compares edge sets of simple cycle
 [Spine](lean/Spine.lean), [Border](lean/Border.lean), [Ear](lean/Ear.lean) and [Embed](lean/Embed.lean) construct the extra arc using a shortest return after deleting its first edge. The proof of [nonisomorphism](lean/Tie.lean) uses the distinguished hub and a distance bound. These differ from the corresponding arguments in the paper. No external numerical certificate or result from the cited preprint is assumed in the Lean proof.
 
 Bowen Zuo provided the ideas, decisions and methods. AI assisted with code writing and related tasks. Xiaojuan Luo supervised the research direction. The [Apache 2.0 license](LICENSE) applies to original software. The paper is copyright its authors, who reserve the rights to the text. Lean and mathlib are external dependencies under their respective licenses.
+
+[Version 1.0.0 statement and fixed verification links](ANNOUNCEMENT.md)
