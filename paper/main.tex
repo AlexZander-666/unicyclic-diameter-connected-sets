@@ -1,0 +1,183 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks,pdfauthor={Bowen Zuo and Xiaojuan Luo},pdftitle={Sharp order thresholds for connected sets in unicyclic graphs of large diameter}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\HH}{H_*}
+\newcommand{\CC}{C_*}
+\newcommand{\ee}{\varepsilon}
+\title{Sharp order thresholds for connected sets in unicyclic graphs of large diameter}
+\author{Bowen Zuo\thanks{\texttt{blackwhitez246@gmail.com}}\quad and\quad
+Xiaojuan Luo\thanks{Corresponding author, \texttt{luoxj@ecust.edu.cn}}\\[4pt]
+\small East China University of Science and Technology}
+\date{Draft, 28 December 2026}
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+\begin{abstract}
+We determine all unicyclic graphs maximizing the number of nonempty connected induced vertex sets at every diameter $d\ge25$ and order $n\ge d+2$. The eventual maximizer is unique starting at order $d+3$ for even $d$ and $d+6$ for odd $d$. At odd diameter the preceding order has two nonisomorphic maximizers. This proves the remaining range of the pattern suggested by Dossou-Olory, Alghafri and Atindehou. A bound on the total count of a core controls both its initial value and its growth under the addition of leaves.
+\end{abstract}
+
+\section{The extremizers}
+For a finite simple graph $G$, write $N(G)$ for the number of nonempty vertex sets inducing a connected graph, including singletons. We consider connected graphs of order $n$ with exactly one cycle and diameter exactly $d$. Put $m=n-d$, $h=\lfloor d/2\rfloor$ and $t=\lfloor(d-1)/2\rfloor$.
+
+We use the notation of \cite{DAA}. On a path $v_0\ldots v_d$, join $a=v_i$ to $b=v_{i+j}$ by a second path of length $\ell$ whose internal vertices are new. Here $0\le i\le i+j\le d$, and $\ell\ge\max(j,2)$ when $j>0$. For $j=0$ attach a cycle of length $\ell\ge3$ at $a$. Denote the resulting graph by $K_d(i,j,\ell)$, or $K$. Its order is $d+\ell$. Write $K_u^{(k)}$ for $K$ with $k$ new leaves at $u$.
+
+For $Q,S,S'$ take $(i,j,\ell)=(h,2,2),(t,3,3),((d-3)/2,3,3)$ respectively and add $m-\ell$ leaves at $a$, using only nonnegative numbers of leaves and $S'$ only for odd $d$. Let $Z=K_d(d/2-1,2,2)$ for even $d$ and $Y=K_d((d-3)/2,3,3)$ for odd $d$, with no added leaves.
+
+\begin{theorem}\label{thm}
+For $d\ge25$ and $n\ge d+2$, the complete list of maximizers up to isomorphism is
+\[
+\begin{array}{c|ccccc}
+ &m=2&m=3&m=4&m=5&m\ge6\\ \hline
+ d\text{ even}&Z&S&S&S&S\\
+ d\text{ odd}&Q&Y&S'&S,\ S'&S
+\end{array}
+\]
+Put $\ee=d\bmod 2$ and define
+\[
+ 4\CC=8d^2+18d-2-6(2t-d+3)^2,\qquad
+ 4\HH=7d^2+4d-3\ee.
+\]
+The maximum is
+\[
+\begin{cases}
+(4d^2+14d+8-2\ee)/4,& m=2,\\
+\CC+(2^{m-3}-1)\HH+m-3+\ee\max(0,8-2^{m-2}),& m\ge3.
+\end{cases}
+\]
+\end{theorem}
+
+Thus the least order from which $S$ is always the unique maximizer is $d+3$ for even $d$ and $d+6$ for odd $d$. Indeed $S$ first exists at $d+3$, and the odd case has a tie at $d+5$.
+
+Dossou-Olory, Alghafri and Atindehou proved the case $m=2$ for $d>3$, established eventual uniqueness for each fixed $d$, and determined all orders for $3\le d\le24$ \cite[Theorems 7, 21 and 22]{DAA}. Our contribution is the uniform comparison for $d\ge25$ and $m\ge3$, completing the last two rows of their Table 2 as suggested in Remark 2. We include the structural reduction and counting identities of \cite[Theorem 13, Corollary 14 and Lemmas 15--16]{DAA} with proofs to make the comparison self-contained.
+
+\section{Reduction to one rooted core}
+Let $L=i$ and $R=d-j-i$. When $j=\ell=q$, cycle distances are at most $q$, so the diameter of the core is $L+q+R=d$, attained by the two path ends. The eccentricity of $a$ is $\max(L,d-L)$. The listed graphs have positive tails, so their added leaves preserve the diameter. The class is nonempty and finite up to isomorphism.
+
+Fix a maximizer and a diametral path $P$. Suppose a bridge $px$ separates components $D,E$ containing $p,x$ respectively, with $P$ in $D$ and $|E|\ge2$. Contract $px$ and add a new leaf at the identified vertex. This preserves order, simplicity and the unique cycle. Within either side distances are unchanged, and across the two sides they decrease by one. Each root has eccentricity at most $d-1$ on its side since one can extend a shortest path across the bridge. Thus the new leaf creates no distance above $d$, and the ends of $P$ still realize $d$.
+
+Let $\alpha,\beta$ count the connected sets through the respective roots on the two sides. Before contraction the count is $N(D)+N(E)+\alpha\beta$. After the change it is
+\[
+ N(D)-\alpha+N(E)-\beta+1+2\alpha\beta.
+\]
+Indeed a set containing the merged vertex chooses a rooted set on each side and optionally the leaf. The extra singleton contributes one. Both roots have a neighbor on their side, so the gain $(\alpha-1)(\beta-1)$ is positive, a contradiction.
+
+Every edge off the unique cycle is a bridge. If $P$ missed the cycle, the first edge of a shortest connection from $P$ to it would be a forbidden bridge. Leaving and then returning to the cycle would give a second cycle. Hence the intersection is a single arc of length $j$, possibly zero. Its complementary arc has length $\ell\ge j$ because the path is geodesic. Simplicity gives the other length constraints. The union is $K$. Each component outside $K$ is a tree joined to $K$ by one edge, since any further edge would create another cycle. The bridge argument forces every such component to be a singleton. The core is isometric of diameter $d$. A root used by a leaf must have eccentricity at most $d-1$ in $K$. When $m=\ell$ there is no root restriction.
+
+Suppose distinct roots carry $a_0,b_0>0$ leaves. Keep the other leaves fixed and redistribute these as $z,a_0+b_0-z$. The count has the form
+\[
+ D_0+P_0 2^z+Q_0 2^{a_0+b_0-z}.
+\]
+The coefficients $P_0,Q_0$ are positive by the two singleton root sets. The constant includes the singleton leaves. Both extreme redistributions are feasible since the receiving vertex already carried a leaf. If $Q_0\ge P_0$, taking $z=0$ gains $(2^{a_0}-1)(2^{b_0}Q_0-P_0)>0$. Otherwise interchange the roots. Consequently all added leaves have a common root.
+
+\section{Core counts and a uniform exclusion}
+Set $s=L+R=d-j$, $g=j+\ell$ and
+\[
+ A=1+\binom g2,\qquad B=1+\binom j2+\binom\ell2.
+\]
+A connected cycle set through specified vertices is either the whole cycle or the complement of a nonempty interval strictly inside a gap between consecutive specified vertices. A gap of $b_0$ edges contributes $\binom{b_0}2$ intervals. Thus $A$ counts sets through one contact, and $B$ counts those through both, including $B=A$ when $j=0$.
+
+A connected set meeting the cycle has a connected trace there. A trace containing $a$ allows $L+1$ left extensions, otherwise only one. The same rule applies on the right independently, even when $a=b$. There are $g(g-1)+1=2A-1$ traces. Adding the intervals lying entirely in either tail gives
+\begin{align}
+ C=N(K)&=\binom{s+1}2+2A-1+sA+(B-1)LR,\label{eq:C}\\
+ 4C&=F_{\ell j}(d)-(B-1)(L-R)^2,\nonumber\\
+ F_{\ell j}(d)&=(B+1)(d-j)^2+(4A+2)(d-j)+8A-4.\nonumber
+\end{align}
+Let $H$ count the core sets containing $u$. Then $H_a(L)=(L+1)(A+BR)$ for $u=a$. At $j=\ell=3$ and $L=t$ we get $C=\CC$ and $H_a=\HH$. A core set through the root extends by any subset of the new leaves. The connected sets missing the core are precisely the single new leaves. Hence
+\begin{equation}\label{eq:leaf}
+ N(K_u^{(k)})=C+(2^k-1)H+k,\qquad k=m-\ell.
+\end{equation}
+When $k=0$ any root may be used.
+
+Suppose $m\ge\ell\ge3$. Put $D=2^{\ell-3}\HH$. Subtraction gives
+\begin{equation}\label{eq:gap}
+ N(S)-N(K_u^{(k)})=(\CC-\HH)+(\ell-3)+(D-C)+(2^k-1)(D-H).
+\end{equation}
+As $H\le C$, the single inequality $C<D$ excludes this core for every $k\ge0$, independently of the position of the root.
+
+For $\ell\ge5$ we show $4C<7\cdot2^{\ell-3}d^2\le4D$. For $\ell=5$, $j\le4$, we have $B\le17$, $A\le37$, giving $4C\le18d^2+150d+292<28d^2$. For $\ell=j=5$, using $s=d-5$ gives $4C\le22d^2-34d-16$. For $\ell\ge6$ use $s\le d$, $A\le2\ell^2-\ell+1$, $B\le\ell^2-\ell+1$ to obtain
+\[
+ 4C\le U_\ell=(\ell^2-\ell+2)d^2+(8\ell^2-4\ell+6)d+16\ell^2-8\ell+4.
+\]
+Now $56d^2-U_6=24d^2-270d-532>0$. The coefficients of $2U_\ell-U_{\ell+1}$ in descending powers of $d$ are $\ell^2-3\ell+2$, $8\ell^2-20\ell+2$, $16\ell^2-40\ell-4$, all positive. Induction finishes this range.
+
+For $\ell=3,4$ the following substitutions in \eqref{eq:C} exclude all pairs except $(3,3)$. The last column, written in $z=d-25\ge0$, bounds $4D-4C$ from below.
+\[
+\begin{array}{c|c|c}
+(\ell,j)&F_{\ell j}(d)&2^{\ell-3}(7d^2+4d-3)-F_{\ell j}(d)\\ \hline
+(3,0)&5d^2+18d+28&2z^2+86z+869\\
+(3,1)&5d^2+20d+27&2z^2+84z+820\\
+(3,2)&6d^2+22d+16&z^2+32z+156\\
+(4,0)&8d^2+30d+52&6z^2+278z+3142\\
+(4,1)&8d^2+30d+46&6z^2+278z+3148\\
+(4,2)&9d^2+30d+28&5z^2+228z+2541\\
+(4,3)&11d^2+24d+1&3z^2+134z+1468\\
+(4,4)&14d^2+6d-20&2z+64
+\end{array}
+\]
+
+\section{Roots on equal arcs}
+For $j=\ell=q\in\{2,3\}$ first consider a cycle vertex $u$ distinct from both contacts. Orient the tails so that $L\ge R$, and let $z$ be the distance from $a$ along the arc containing $u$, with $0<z<q$. The gap count for the pairs $(u,a),(u,b)$ and the triple $(u,a,b)$ gives respectively
+\[
+ A-z(2q-z),\qquad B+z^2,\qquad B-z(q-z).
+\]
+Weighting these by $L,R,LR$ and adding $A$ gives $H_u$. Hence
+\begin{equation}\label{eq:arc}
+ H_a-H_u=Lz(2q-z)-Rz^2+LRz(q-z)\ge2Lz(q-z)>0.
+\end{equation}
+This compares numerical counts even when attachment at $a$ might be infeasible.
+
+If $u$ is on the left tail at distance $p\ge1$ from $a$, there are $p(L-p+1)$ intervals through $u$ avoiding the cycle. A set reaching the cycle has $L-p+1$ choices on the left and $A+BR$ choices on the cycle and right tail. Thus
+\begin{equation}\label{eq:tail}
+ H_u=(L-p+1)(p+A+BR)=H_a(L-p)-(B-1)p(L-p+1).
+\end{equation}
+The shifted rooted count uses right tail $R+p$. The total $C$ still uses the original tails. A positive number of leaves forces $p\le L-1$, since the path end has eccentricity $d$. Reflection handles the other tail.
+
+\section{The remaining comparisons}
+\paragraph{Extra arc of length two.}
+We have $F_{21}=3d^2+12d+13$ and $F_{22}=4d^2+14d+8$. If $m=2$, there are no added leaves. By \eqref{eq:C} the four-cycle cores maximize $4C$ at the smallest possible $|L-R|$, giving $F_{22}-2\ee>F_{21}$. This yields $Z$ for even $d$ and the two reflections of $Q$ for odd $d$.
+
+If $m\ge3$, the triangle gives $4H\le4C\le F_{21}$. For the four-cycle, \eqref{eq:arc} and \eqref{eq:tail} bound $H$ by the largest contact count. Since
+\[
+ 12(i+1)(3(d-i)+1)=(3d+4)^2-(6i-3d+2)^2,
+\]
+we obtain $4H\le(3d+4)^2/3\le F_{21}$. In both cases $4C\le F_{22}$. Using $4\CC\ge8d^2+18d-26$ and \eqref{eq:leaf} gives
+\begin{align*}
+ N(S)-N(K_u^{(m-2)})&=(\CC-C-H-1)+(2^{m-3}-1)(\HH-2H),\\
+ 4(\CC-C-H-1)&\ge d^2-8d-51>0,\\
+ 4(\HH-2H)&\ge d^2-20d-29>0.
+\end{align*}
+This also handles the first positive attachment order $m=3$.
+
+\newpage
+\paragraph{The six-cycle.}
+Only $j=\ell=3$ remains. Put $y=L-t$. Substitution of $A=16$, $B=7$ into \eqref{eq:C} and $H_a(L)=(L+1)(7(d-L)-5)$ gives
+\[
+\begin{array}{c|cc}
+ & C-\CC & H_a(L)-\HH\\ \hline
+ d\text{ even}&-6y(y+1)&2y-7y^2\\
+ d\text{ odd}&6-6(y+1)^2&-5y-7y^2
+\end{array}
+\]
+For integral $y$ the rooted count is uniquely maximal at $0$, and $C\le\CC+6$. At $m=3$ the total alone matters. For even $d$ the maximizers $y=-1,0$ are reflections of one another and give $S$. For odd $d$ only $y=-1$ wins, giving $Y$.
+
+For $m\ge4$ set $w=2^{m-3}-1\ge1$. By \eqref{eq:tail}, a tail root loses at least $6p(L-p+1)\ge12$ relative to $\HH$, more than any possible gain of six in $C$. By \eqref{eq:arc} an interior cycle root loses strictly to the corresponding contact score, whose overall maximum is attained by a feasible graph as follows.
+
+Orient a chosen contact as $a$. At even diameter $C\le\CC$, with the maximum rooted count achieved only at $y=0$. At odd diameter all $y$ except $0,-1$ give $C\le\CC$ and $H_a<\HH$. The two remaining scores are those of $S,S'$, with
+\[
+ N(S)-N(S')=-6+2w=2^{m-2}-8.
+\]
+This gives $-4,0,8$ at $m=4,5,6$ and strictly increases thereafter. Substituting in \eqref{eq:leaf} gives the asserted maximum.
+
+Finally write $d=2r+1$ at the tie. The greatest distance of a vertex from the unique cycle is $r$ in $S$ and $r-1$ in $S'$, since each new leaf has distance one. Thus the two graphs are nonisomorphic. Reversing the diametral path or interchanging equal arcs preserves the isomorphism class. Every maximizer admits the reduction above for any choice of diametral path, and each listed graph attains the bound. This proves Theorem~\ref{thm}.\hfill$\square$
+
+\paragraph{Contributions.}
+Bowen Zuo provided the ideas, decisions and methods and coordinated the research. Xiaojuan Luo supervised the research direction. AI assisted with code writing and related tasks.
+
+\begin{thebibliography}{1}
+\bibitem{DAA} A. A. V. Dossou-Olory, A. Alghafri and A. G. D. Atindehou.
+\emph{Unicyclic graphs with given diameter and the maximum number of connected sets}.
+\href{https://arxiv.org/abs/2612.35778v1}{arXiv:2612.35778v1}, 8 December 2026.
+\end{thebibliography}
+\end{document}

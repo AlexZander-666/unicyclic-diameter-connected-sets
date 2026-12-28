@@ -1,0 +1,1789 @@
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+plausible b7eb3304aeae834b12dda98993a37f6a41f6f0bb
+LeanSearchClient 5f4d51b81cbd3f6b32b156bfad9056621a040404
+importGraph 16f02aa7642864af59f1ff0e384a015994db9118
+proofwidgets 4be2e3d5087eeb272cf5a8853b8f9dd025ef5957
+aesop 3448c0bcc5ce01b2d1546e483ec3620e32df3d0e
+Qq 92c15be17b7caf78c2ad767ec40f89052d908d81
+batteries 4488d40d070b9700d4d5a6aa342f0d40c31b2a2d
+Cli 6130a47896ce867c6a4a55373441e59e565bad0f
+Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+5a23fadc59b6993b3461577cf3925e010d077f8af1aad209d2562fc2aed2deda  CoreBounds.lean
+7dde7026464e9a7a2a44d84c11b91f019474ef493e0f335f21d51562e332ac9f  EqualArcs.lean
+f31f1b4200005befb88d65d95847868ee3d9b93cecce2ae52143785606ea63f7  SixCycle.lean
+248f844ac470aaf018b57e8e05786ec3bd3d29a6f3aa6ec99aef476dd0745216  Classification.lean
+88f8de09b466a66de362d4a2947ee5c0b87d1697dca93e708cc3d483d3158715  CountBridge.lean
+5977fbef09d7a4da0cc3dfaa5be4066d20628bd3ca2aa34fe0bf51ab2d7bf39a  Target.lean
+e53d60e83d75d6d65ad39792203b6c37254c0f74aaafd0d1faf1902248b933dc  Unique.lean
+dc7816005c53aeeabbfaf0ec9b956a9faf06fc1dd2858eda78b55def0ceb45e1  EdgeCount.lean
+cf9e997c084166c5dea00240e38952d97d1b78206e4ddd879ed812843d935a73  CycleIntervals.lean
+c77df61bcff511b2077a36618942f30b64fc1e67a0a830dc3cfa66cc8a718dff  TwoTails.lean
+e70d5c76c0df4f59bd4adab7c5d745abb0bdd5c12b275267ef040e3b528becfb  ConnectedIntervals.lean
+68a78e89ab44ebecc8c7464cdb6398959271da063e0e58e355ac8d05b0b23206  ConnectedTails.lean
+80ec6b37cf9069c2474414faa20c1c0e62aecb522658e3555889e9d72b069ea0  Leaf.lean
+Diameter102.restrict_connected.{u_1} {V : Type u_1} {G : SimpleGraph V} {r : V} {k : ℕ} {s : Set (V ⊕ Fin k)}
+  (hs : (induce s (Diameter102.hang G r k)).Connected) (hn : (inl ⁻¹' s).Nonempty)
+  (hr : ∀ (i : Fin k), inr i ∈ s → inl r ∈ s) : (induce (inl ⁻¹' s) G).Connected
+'_private._stdin.0.Diameter102.restrict_connected' depends on axioms: [propext, Quot.sound]
+Diameter102.extend_connected.{u_1} {V : Type u_1} {G : SimpleGraph V} {r : V} {k : ℕ} {s : Set (V ⊕ Fin k)}
+  (hc : (induce (inl ⁻¹' s) G).Connected) (hr : ∀ (i : Fin k), inr i ∈ s → inl r ∈ s) :
+  (induce s (Diameter102.hang G r k)).Connected
+'_private._stdin.0.Diameter102.extend_connected' depends on axioms: [propext, Quot.sound]
+Diameter102.single_leaf.{u_1} {V : Type u_1} {G : SimpleGraph V} {r : V} {k : ℕ} {s : Set (V ⊕ Fin k)}
+  (hs : (induce s (Diameter102.hang G r k)).Connected) (hr : inl r ∉ s) {i : Fin k} (hi : inr i ∈ s) : s = {inr i}
+'_private._stdin.0.Diameter102.single_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.merge.{u_1} {V : Type u_1} {k : ℕ} (s : Set V) (t : Set (Fin k)) : Set (V ⊕ Fin k)
+Diameter102.merge_split.{u_1} {V : Type u_1} {k : ℕ} (s : Set (V ⊕ Fin k)) :
+  Diameter102.merge (inl ⁻¹' s) (inr ⁻¹' s) = s
+'_private._stdin.0.Diameter102.merge_split' depends on axioms: [propext, Quot.sound]
+Diameter102.avoidMap.{u_1} {V : Type u_1} (G : SimpleGraph V) (r : V) (k : ℕ) :
+  Diameter102.Avoid G r ⊕ Fin k → Diameter102.Avoid (Diameter102.hang G r k) (inl r)
+Diameter102.avoidMap_injective.{u_1} {V : Type u_1} (G : SimpleGraph V) (r : V) (k : ℕ) :
+  Function.Injective (Diameter102.avoidMap G r k)
+'_private._stdin.0.Diameter102.avoidMap_injective' depends on axioms: [propext, Quot.sound]
+Diameter102.avoidMap_surjective.{u_1} {V : Type u_1} (G : SimpleGraph V) (r : V) (k : ℕ) :
+  Function.Surjective (Diameter102.avoidMap G r k)
+'_private._stdin.0.Diameter102.avoidMap_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 6 theorems
+795eb999d59af554641b22483eb11501517a930f74718f976c7a347cec68a18f  ModelLeaf.lean
+7450548c3dc5eaf15f8f8018f1d57f4f89e816a1ea2f922dd8559050d3ab45c2  Label.lean
+c93d6f236d422546037c5832f37f2d762c36e837b1500fa753fa643342bb1265  GraphCards.lean
+750f2ede91775ec7339e9a4a459cbf7457b82505cc2cd285f7692474c295fa8c  ModelTransport.lean
+Diameter102.Graph.ediam_le_iso {V W : Type} {G : SimpleGraph V} {F : SimpleGraph W} (e : G ≃g F) : G.ediam ≤ F.ediam
+'_private._stdin.0.Diameter102.Graph.ediam_le_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 1 theorems
+bfed281867a3c9497c6ddf817dc065836a84b322b38a9e937a66c67d86055c1a  ModelDiam.lean
+b995d925bf2dd15707cc3063c622a7e83fe5594fc98be72b9629e95e12733088  Tie.lean
+Diameter102.Graph.four_into_three (u v w i j k l : ℕ) (hi : i = u ∨ i = v ∨ i = w) (hj : j = u ∨ j = v ∨ j = w)
+  (hk : k = u ∨ k = v ∨ k = w) (hl : l = u ∨ l = v ∨ l = w) : i = j ∨ i = k ∨ i = l ∨ j = k ∨ j = l ∨ k = l
+'_private._stdin.0.Diameter102.Graph.four_into_three' depends on axioms: [propext, Quot.sound]
+Checked 1 theorems
+52ce11f64fb1fb4000dd3851a1f702fe8d30e8086c4e2f09c06cc6007b34777b  Eligible.lean
+9594dc8986ff46cdd9811f16f2dcedf10a7e31462bfb595e96e2459ef849df1e  CoreMap.lean
+35a98f052f230034c62293bc39617dc2aa80d15978a985a947867b2c09f5f4bb  Attain.lean
+b77b0550ae4faca92a24e1e5f61a5bd22699323959d5d02a77e23229a4d6ddd3  Spine.lean
+3958df88704b4c112e4b58ff99e1fe39b116f612f3fe606336973616081bfdc6  Border.lean
+eb4ac4898018449c9f3350a4450bcc173cc429e69cb35151114bfecc422cf733  Ear.lean
+ae8f6368b6abf1f56737ad6f1bc9fe77eb4b8ca914de5dd746bab45d6f2a63ad  Embed.lean
+25bb3c533e8fffd1729003cb7c05a1d6448758614895ab6f2f9c1f43efc84746  Reflection.lean
+Diameter102.Graph.reflect_adj {d a j l : ℕ} (ha : a + j ≤ d) (hl : 2 ≤ l) {x y : Fin (d + l)}
+  (e : (Diameter102.Graph.model (d + l) d a j l).Adj x y) :
+  (Diameter102.Graph.model (d + l) d (d - j - a) j l).Adj (Diameter102.Graph.reflectLabel d hl x)
+    (Diameter102.Graph.reflectLabel d hl y)
+'_private._stdin.0.Diameter102.Graph.reflect_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 1 theorems
+a5eaaf91ff4808626708c07e7b12891ba49e2c3dfd4a1096e40d0c4f86461d76  Move.lean
+Diameter102.onlyMap.{u_1} {V : Type u_1} (G : SimpleGraph V) (x y : V) (a : ℕ) (s : Diameter102.Only G y x) :
+  Diameter102.Only (Diameter102.hang G x a) (inl y) (inl x)
+Diameter102.induced_image.{u_1} {V : Type u_1} (G : SimpleGraph V) (s : Set V) (t : Set ↑s) :
+  (induce t (induce s G)).Connected ↔ (induce (Subtype.val '' t) G).Connected
+'_private._stdin.0.Diameter102.induced_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 1 theorems
+9115274d49843f2a61def8c129ecd79a66a254ec24c1ad3c45fbd8dfd907e8ad  HangLegal.lean
+Diameter102.Graph.adj_leaf {V : Type} (G : SimpleGraph V) (r : V) (k : ℕ) {z : V ⊕ Fin k} {i : Fin k}
+  (h : (Diameter102.hang G r k).Adj (inr i) z) : z = inl r
+'_private._stdin.0.Diameter102.Graph.adj_leaf' does not depend on any axioms
+Diameter102.Graph.oldSet (V : Type) (k : ℕ) : Set (V ⊕ Fin k)
+Diameter102.Graph.cycle_old {V : Type} (G : SimpleGraph V) (r : V) (k : ℕ) {z : V ⊕ Fin k}
+  (p : (Diameter102.hang G r k).Walk z z) (hp : p.IsCycle) (x : V ⊕ Fin k) :
+  x ∈ p.support → x ∈ Diameter102.Graph.oldSet V k
+'_private._stdin.0.Diameter102.Graph.cycle_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.back {V : Type} (G : SimpleGraph V) (r : V) (k : ℕ) :
+  induce (Diameter102.Graph.oldSet V k) (Diameter102.hang G r k) →g G
+Diameter102.Graph.lift_cycle {V : Type} (G : SimpleGraph V) (r : V) (k : ℕ) {z : V ⊕ Fin k}
+  (p : (Diameter102.hang G r k).Walk z z) (hp : p.IsCycle) :
+  ∃ x q, q.IsCycle ∧ p.edges = (Walk.map (Diameter102.Graph.coreHom G r k) q).edges
+'_private._stdin.0.Diameter102.Graph.lift_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.retract {V : Type} (r : V) (k : ℕ) : V ⊕ Fin k → V
+Diameter102.Graph.retract_length {V : Type} (G : SimpleGraph V) (r : V) (k : ℕ) (h : G.Connected) {x y : V ⊕ Fin k}
+  (p : (Diameter102.hang G r k).Walk x y) :
+  G.dist (Diameter102.Graph.retract r k x) (Diameter102.Graph.retract r k y) ≤ p.length
+'_private._stdin.0.Diameter102.Graph.retract_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.dist_bound {U : Type} [Finite U] {F : SimpleGraph U} (h : F.Connected) (x y : U) : F.dist x y ≤ F.diam
+'_private._stdin.0.Diameter102.Graph.dist_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 5 theorems
+0e95f7e2b8fb73ee6b4a901563d34bc9277fa36de6ea1482072c35c5e0554bb9  Win.lean
+ff6d400e71e65ade3fab480e182cc049ee83e95195275cfc2e79369eac288e07  ArcCards.lean
+2c6358d41357f9cc1510889329a1671b943c352484440d707c68019dc64ae0aa  Roots.lean
+1f19c4ba64e5900fa49407667f90b268068c889d4442999fd4a4414313e5af56  TailRoot.lean
+Diameter102.Cycle.finish {n : ℕ} (i : Fin n) (j : Fin (n - ↑i)) : Fin n
+Diameter102.Cycle.cuts {n : ℕ} (i : Fin n) (p : Fin (↑i + 1) × Fin (n - ↑i)) : Diameter102.Cycle.Gap (n + 1)
+Diameter102.Cycle.heads {n : ℕ} (i : Fin n) : Set (Set (Fin n))
+Diameter102.Cycle.spans {n : ℕ} (i : Fin n) : Set (Set (Fin n))
+Diameter102.Cycle.heads_card {n : ℕ} (i : Fin n) : (Diameter102.Cycle.heads i).ncard = n - ↑i
+'_private._stdin.0.Diameter102.Cycle.heads_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.spans_card {n : ℕ} (i : Fin n) : (Diameter102.Cycle.spans i).ncard = (↑i + 1) * (n - ↑i)
+'_private._stdin.0.Diameter102.Cycle.spans_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.extension_tail {V : Type} {n : ℕ} (C : Set (Set V)) (a : V) (i : Fin n) :
+  {s | s ∈ Diameter102.Cycle.extension C a n ∧ inr i ∈ s} =
+    ⇑Set.sumEquiv.symm '' ({s | s ∈ C ∧ a ∈ s} ×ˢ Diameter102.Cycle.heads i ∪ {∅} ×ˢ Diameter102.Cycle.spans i)
+'_private._stdin.0.Diameter102.Cycle.extension_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.extension_tail_card {V : Type} {n : ℕ} [Finite V] (C : Set (Set V)) (a : V) (i : Fin n) :
+  {s | s ∈ Diameter102.Cycle.extension C a n ∧ inr i ∈ s}.ncard =
+    {s | s ∈ C ∧ a ∈ s}.ncard * (n - ↑i) + (↑i + 1) * (n - ↑i)
+'_private._stdin.0.Diameter102.Cycle.extension_tail_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.extension_tail_pair {V : Type} {n : ℕ} [Finite V] (C : Set (Set V)) (a b : V) (i : Fin n) :
+  ({s | s ∈ Diameter102.Cycle.extension C a n ∧ inl b ∈ s} ∩
+        {s | s ∈ Diameter102.Cycle.extension C a n ∧ inr i ∈ s}).ncard =
+    ({s | s ∈ C ∧ a ∈ s} ∩ {s | s ∈ C ∧ b ∈ s}).ncard * (n - ↑i)
+'_private._stdin.0.Diameter102.Cycle.extension_tail_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.level {g : ℕ} (x : Fin g) (L R : ℕ) : (Fin g ⊕ Fin L) ⊕ Fin R → ℕ
+Diameter102.Cycle.level_adj {g : ℕ} (x : Fin g) (L R : ℕ) (hx : ↑x ≤ g - ↑x) {u v : (Fin g ⊕ Fin L) ⊕ Fin R}
+  (h : (Diameter102.Cycle.kernel x L R).Adj u v) : Diameter102.Cycle.level x L R v ≤ Diameter102.Cycle.level x L R u + 1
+'_private._stdin.0.Diameter102.Cycle.level_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.level_dist {g : ℕ} (x : Fin g) (L R : ℕ) (hx : ↑x ≤ g - ↑x)
+  (hc : (Diameter102.Cycle.kernel x L R).Connected) (u v : (Fin g ⊕ Fin L) ⊕ Fin R) :
+  Diameter102.Cycle.level x L R v ≤ Diameter102.Cycle.level x L R u + (Diameter102.Cycle.kernel x L R).dist u v
+'_private._stdin.0.Diameter102.Cycle.level_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.right_max {g : ℕ} (x : Fin g) (L R : ℕ) (hx : ↑x ≤ g - ↑x) :
+  ∃ v, Diameter102.Cycle.level x L R v = L + ↑x + R
+'_private._stdin.0.Diameter102.Cycle.right_max' depends on axioms: [propext, Quot.sound]
+Checked 8 theorems
+344df5afdb844bb473d3443d5b898adcb6530b8de1790ca6c6ad1b7070c8a625  Shape.lean
+be13f5ccab66e8bf2066ca4783a827e25ebe450ba0cda88442065a2323e0a233  Pull.lean
+b700a21da3f3f0b2e9e65d8266b00746a71f9c307df39904c3914f259a749218  BridgeSplit.lean
+ce26703ce76e61c0c72f6ada2764cebb946ee8470275ecdf811cb99e9249d35e  ImageCore.lean
+5a3dbf3e4964fb3745c9adcc2cafad20ba6c5cc052d032a177507f09363d42c8  Concentration.lean
+Diameter102.Graph.no_improvement {n d a b : ℕ} {M : SimpleGraph (Fin n)} {V : Type} {G : SimpleGraph V} [Finite V]
+  {x y : V} (hm : Diameter102.Graph.MaximalAt d M) (e : M ≃g Diameter102.hang (Diameter102.hang G x a) (Sum.inl y) b)
+  (z : V) (hz : Diameter102.Graph.Eligible (Diameter102.hang G z (a + b)) d)
+  (h :
+    Diameter102.Graph.count (Diameter102.hang (Diameter102.hang G x a) (Sum.inl y) b) <
+      Diameter102.Graph.count (Diameter102.hang G z (a + b))) :
+  False
+'_private._stdin.0.Diameter102.Graph.no_improvement' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.Others {L : Type} (i j : L) : Type
+Diameter102.Graph.pack {V L : Type} (i j : L) : ((V ⊕ Diameter102.Graph.Others i j) ⊕ Fin 1) ⊕ Fin 1 → V ⊕ L
+Diameter102.Graph.pack_bijective {V L : Type} {i j : L} (h : i ≠ j) : Function.Bijective (Diameter102.Graph.pack i j)
+'_private._stdin.0.Diameter102.Graph.pack_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.splitTwo {V L : Type} (G : SimpleGraph V) (r : L → V) {i j : L} (h : i ≠ j) :
+  Diameter102.hang (Diameter102.hang (Diameter102.Graph.attachLeaves G fun t => r ↑t) (Sum.inl (r i)) 1)
+      (Sum.inl (Sum.inl (r j))) 1 ≃g
+    Diameter102.Graph.attachLeaves G r
+Diameter102.Graph.collapse_walk {V L : Type} {G : SimpleGraph V} {r : L → V} {x y : V ⊕ L}
+  (p : (Diameter102.Graph.attachLeaves G r).Walk x y) : G.dist (Sum.elim id r x) (Sum.elim id r y) ≤ p.length
+'_private._stdin.0.Diameter102.Graph.collapse_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 3 theorems
+3b5e407c02c12d66bf4c2afd8bc6a456743861a02671562d98687e2e3319262b  ConcentrateCore.lean
+82e4dcdefe55887272c7c9a8cfe4d56901bc86dcc4c4e54ed253e227e2198c34  PullCounts.lean
+e0e68ea03e8ce6192343be6b9e2133c63b9b4d9044cc6ef45fc8448be6a4f448  PullLegal.lean
+Diameter102.Pull.rightOther {V W : Type} (x : W) : V ⊕ W → Prop
+Diameter102.Pull.alter {V W : Type} (p : V) (x : W) (u v : V ⊕ W) : V ⊕ W
+Diameter102.Pull.edgeShift {V W : Type} (p : V) (x : W) : Sym2 (V ⊕ W) → Sym2 (V ⊕ W)
+Diameter102.Pull.alter_mem {V W : Type} (p : V) (x : W) (u v : V ⊕ W) :
+  Diameter102.Pull.rightOther x (Diameter102.Pull.alter p x u v) ↔ Diameter102.Pull.rightOther x u
+'_private._stdin.0.Diameter102.Pull.alter_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Pull.alter_twice {V W : Type} (p : V) (x : W) (u v : V ⊕ W) :
+  Diameter102.Pull.alter p x (Diameter102.Pull.alter p x u v) (Diameter102.Pull.alter p x v u) = u
+'_private._stdin.0.Diameter102.Pull.alter_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Pull.edgeShift_pair {V W : Type} (p : V) (x : W) (u v : V ⊕ W) :
+  Diameter102.Pull.edgeShift p x s(u, v) = s(Diameter102.Pull.alter p x u v, Diameter102.Pull.alter p x v u)
+'_private._stdin.0.Diameter102.Pull.edgeShift_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Pull.edgeShift_inv {V W : Type} (p : V) (x : W) : Function.Involutive (Diameter102.Pull.edgeShift p x)
+'_private._stdin.0.Diameter102.Pull.edgeShift_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Pull.edgeShift_adj {V W : Type} (D : SimpleGraph V) (E : SimpleGraph W) (p : V) (x : W) (u v : V ⊕ W) :
+  (Diameter102.Pull.original D E p x).Adj u v ↔
+    (Diameter102.Pull.moved D E p x).Adj (Diameter102.Pull.alter p x u v) (Diameter102.Pull.alter p x v u)
+'_private._stdin.0.Diameter102.Pull.edgeShift_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Pull.fold {V W : Type} (p : V) (x : W) : V ⊕ W → V ⊕ W
+Diameter102.Pull.side {V W : Type} : V ⊕ W → Bool
+Diameter102.Pull.fold_step {V W : Type} (D : SimpleGraph V) (E : SimpleGraph W) (p : V) (x : W) {u v : V ⊕ W}
+  (h : (Diameter102.Pull.original D E p x).Adj u v) :
+  Diameter102.Pull.side u = Diameter102.Pull.side v ∧
+      (Diameter102.Pull.moved D E p x).Adj (Diameter102.Pull.fold p x u) (Diameter102.Pull.fold p x v) ∨
+    Diameter102.Pull.fold p x u = Diameter102.Pull.fold p x v
+'_private._stdin.0.Diameter102.Pull.fold_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Pull.fold_reachable {V W : Type} (D : SimpleGraph V) (E : SimpleGraph W) (p : V) (x : W) {u v : V ⊕ W}
+  (h : (Diameter102.Pull.original D E p x).Reachable u v) :
+  (Diameter102.Pull.moved D E p x).Reachable (Diameter102.Pull.fold p x u) (Diameter102.Pull.fold p x v)
+'_private._stdin.0.Diameter102.Pull.fold_reachable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Pull.fold_length {V W : Type} (D : SimpleGraph V) (E : SimpleGraph W) (p : V) (x : W)
+  (h : (Diameter102.Pull.original D E p x).Connected) {u v : V ⊕ W} (c : (Diameter102.Pull.original D E p x).Walk u v) :
+  (Diameter102.Pull.moved D E p x).dist (Diameter102.Pull.fold p x u) (Diameter102.Pull.fold p x v) ≤ c.length ∧
+    (Diameter102.Pull.side u ≠ Diameter102.Pull.side v →
+      (Diameter102.Pull.moved D E p x).dist (Diameter102.Pull.fold p x u) (Diameter102.Pull.fold p x v) < c.length)
+'_private._stdin.0.Diameter102.Pull.fold_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Pull.fold_dist {V W : Type} (D : SimpleGraph V) (E : SimpleGraph W) (p : V) (x : W)
+  (h : (Diameter102.Pull.original D E p x).Connected) (u v : V ⊕ W) :
+  (Diameter102.Pull.moved D E p x).dist (Diameter102.Pull.fold p x u) (Diameter102.Pull.fold p x v) ≤
+      (Diameter102.Pull.original D E p x).dist u v ∧
+    (Diameter102.Pull.side u ≠ Diameter102.Pull.side v →
+      (Diameter102.Pull.moved D E p x).dist (Diameter102.Pull.fold p x u) (Diameter102.Pull.fold p x v) <
+        (Diameter102.Pull.original D E p x).dist u v)
+'_private._stdin.0.Diameter102.Pull.fold_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Pull.fold_or {V W : Type} (p : V) (x : W) (u : V ⊕ W) : Diameter102.Pull.fold p x u = u ∨ u = inr x
+'_private._stdin.0.Diameter102.Pull.fold_or' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Pull.project {V W : Type} (p : V) : V ⊕ W → V
+Diameter102.Pull.project_step {V W : Type} (D : SimpleGraph V) (E : SimpleGraph W) (p : V) (x : W) {u v : V ⊕ W}
+  (e : (Diameter102.Pull.moved D E p x).Adj u v) :
+  D.Adj (Diameter102.Pull.project p u) (Diameter102.Pull.project p v) ∨
+    Diameter102.Pull.project p u = Diameter102.Pull.project p v
+'_private._stdin.0.Diameter102.Pull.project_step' does not depend on any axioms
+Diameter102.Pull.opposite {V W : Type} (p : V) (x : W) : V ⊕ W → V ⊕ W
+Diameter102.Pull.bounded {U : Type} [Finite U] {G : SimpleGraph U} (h : G.Connected) (u v : U) : G.dist u v ≤ G.diam
+'_private._stdin.0.Diameter102.Pull.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Pull.marked_dist {V W : Type} (D : SimpleGraph V) (E : SimpleGraph W) (p : V) (x : W) [Finite V] [Finite W]
+  (h : (Diameter102.Pull.original D E p x).Connected) (v : V ⊕ W) :
+  (Diameter102.Pull.moved D E p x).dist (inr x) (Diameter102.Pull.fold p x v) ≤ (Diameter102.Pull.original D E p x).diam
+'_private._stdin.0.Diameter102.Pull.marked_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 13 theorems
+55dd7a2c846af59aebc039abf33adba37592ae8f0b02e9628cbda7602893e5bc  Main.lean
+'Diameter102.Graph.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+cdf78503d499a8f8e8c5b2941068276f448c4e673421ff2b0e178d840a5ae227  Formula.lean
+e2b8c756c096efc9dabb338c02e260ce111f6042ed40efc3b3a8fa97fdbce19b  Claim.lean
+Diameter102.A2 (l j : ℤ) : ℤ
+Diameter102.B2 (l j : ℤ) : ℤ
+Diameter102.core (d l j x : ℤ) : ℤ
+Diameter102.cap (d l j : ℤ) : ℤ
+Diameter102.hub (d l j x : ℤ) : ℤ
+Diameter102.value (C H : ℤ) (k : ℕ) : ℤ
+Diameter102.mid (d : ℤ) : ℤ
+Diameter102.baseS (d : ℤ) : ℤ
+Diameter102.rootS (d : ℤ) : ℤ
+Diameter102.scoreS (d : ℤ) (k : ℕ) : ℤ
+Diameter102.mid_split (d : ℤ) : d = 2 * Diameter102.mid d + 1 ∨ d = 2 * Diameter102.mid d + 2
+'Diameter102.mid_split' depends on axioms: [propext, Quot.sound]
+Diameter102.square_identity (d l j x : ℤ) :
+  Diameter102.core d l j x = Diameter102.cap d l j - (Diameter102.B2 l j - 2) * (2 * x - (d - j)) ^ 2
+'Diameter102.square_identity' depends on axioms: [propext, Quot.sound]
+Diameter102.int_pair_nonneg (z : ℤ) : 0 ≤ z * (z - 1)
+'Diameter102.int_pair_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.core_le (d l j x : ℤ) : Diameter102.core d l j x ≤ Diameter102.cap d l j
+'Diameter102.core_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.S_bounds (d : ℤ) (hd : 25 ≤ d) :
+  2 * (7 * d ^ 2 + 4 * d - 3) ≤ Diameter102.rootS d ∧
+    2 * (8 * d ^ 2 + 18 * d - 26) ≤ Diameter102.baseS d ∧ Diameter102.rootS d ≤ Diameter102.baseS d
+'Diameter102.S_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.upper (d l : ℤ) : ℤ
+Diameter102.cap_upper (d l j : ℤ) (hj : 0 ≤ j) (hjl : j ≤ l) (hjd : j ≤ d) :
+  Diameter102.cap d l j ≤ Diameter102.upper d l
+'Diameter102.cap_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.upper_step (d l : ℤ) (hd : 25 ≤ d) (hl : 6 ≤ l) : Diameter102.upper d (l + 1) < 2 * Diameter102.upper d l
+'Diameter102.upper_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.long_upper (d : ℤ) (hd : 25 ≤ d) (a : ℕ) (ha : 3 ≤ a) :
+  Diameter102.upper d (↑a + 3) < 2 ^ a * Diameter102.rootS d
+'Diameter102.long_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.short_cap (d : ℤ) (hd : 25 ≤ d) (a : ℕ) (ha : a ≤ 2) (j : ℤ) (hj : 0 ≤ j) (hjl : j ≤ ↑a + 3)
+  (hne : a ≠ 0 ∨ j ≠ 3) : Diameter102.cap d (↑a + 3) j < 2 ^ a * Diameter102.rootS d
+'Diameter102.short_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.dominated_core (d : ℤ) (hd : 25 ≤ d) (a : ℕ) (j x : ℤ) (hj : 0 ≤ j) (hjl : j ≤ ↑a + 3) (hjd : j ≤ d)
+  (hne : a ≠ 0 ∨ j ≠ 3) : Diameter102.core d (↑a + 3) j x < 2 ^ a * Diameter102.rootS d
+'Diameter102.dominated_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.gain_nonneg (k : ℕ) : 0 ≤ 2 ^ k - 1
+'Diameter102.gain_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.dominated_score (d : ℤ) (hd : 25 ≤ d) (a k : ℕ) (j x H : ℤ) (hj : 0 ≤ j) (hjl : j ≤ ↑a + 3) (hjd : j ≤ d)
+  (hne : a ≠ 0 ∨ j ≠ 3) (hh : H ≤ Diameter102.core d (↑a + 3) j x) :
+  Diameter102.value (Diameter102.core d (↑a + 3) j x) H k < Diameter102.scoreS d (a + k)
+'Diameter102.dominated_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.arcRoot (d q x z : ℤ) : ℤ
+Diameter102.tailRoot (d q x p : ℤ) : ℤ
+Diameter102.RootAt (d q x H : ℤ) : Prop
+Diameter102.arc_strict (d q x z : ℤ) (hd : 25 ≤ d) (hq : q ≤ 3) (hz : 0 < z) (hzq : z < q) (hr : 0 ≤ d - q - x)
+  (hl : d - q - x ≤ x) : Diameter102.arcRoot d q x z < Diameter102.hub d q q x
+'Diameter102.arc_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.shift (d q x p : ℤ) :
+  Diameter102.tailRoot d q x p = Diameter102.hub d q q (x - p) - 4 * (Diameter102.B2 q q - 2) * p * (x - p + 1)
+'Diameter102.shift' depends on axioms: [propext, Quot.sound]
+Diameter102.four_square (d x : ℤ) : 3 * Diameter102.hub d 2 2 x = 2 * (3 * d + 4) ^ 2 - 2 * (6 * x - 3 * d + 2) ^ 2
+'Diameter102.four_square' depends on axioms: [propext, Quot.sound]
+Diameter102.four_bound (d x : ℤ) (hd : 25 ≤ d) : Diameter102.hub d 2 2 x ≤ 2 * (3 * d ^ 2 + 12 * d + 13)
+'Diameter102.four_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.four_root (d x H : ℤ) (hd : 25 ≤ d) (h : Diameter102.RootAt d 2 x H) : H ≤ 2 * (3 * d ^ 2 + 12 * d + 13)
+'Diameter102.four_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.two_bounds (d j x H : ℤ) (hd : 25 ≤ d) (hj : j = 1 ∨ j = 2) (hc : H ≤ Diameter102.core d 2 j x)
+  (hu : j = 2 → Diameter102.RootAt d 2 x H) :
+  Diameter102.core d 2 j x ≤ 2 * (4 * d ^ 2 + 14 * d + 8) ∧ H ≤ 2 * (3 * d ^ 2 + 12 * d + 13)
+'Diameter102.two_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.two_strict (d j x H : ℤ) (k : ℕ) (hd : 25 ≤ d) (hj : j = 1 ∨ j = 2) (hc : H ≤ Diameter102.core d 2 j x)
+  (hu : j = 2 → Diameter102.RootAt d 2 x H) :
+  Diameter102.value (Diameter102.core d 2 j x) H (k + 1) < Diameter102.scoreS d k
+'Diameter102.two_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.balanced (d : ℤ) : ℤ
+Diameter102.two_no_leaves (d j x : ℤ) (hd : 25 ≤ d) (hj : j = 1 ∨ j = 2) :
+  Diameter102.core d 2 j x ≤ Diameter102.core d 2 2 (Diameter102.balanced d) ∧
+    (Diameter102.core d 2 j x = Diameter102.core d 2 2 (Diameter102.balanced d) ↔
+      j = 2 ∧ (x = Diameter102.balanced d ∨ x = Diameter102.mid d))
+'Diameter102.two_no_leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.scoreT (d : ℤ) (k : ℕ) : ℤ
+Diameter102.best (d : ℤ) (k : ℕ) : ℤ
+Diameter102.Selected (d : ℤ) (k : ℕ) (x : ℤ) : Prop
+Diameter102.odd_shift (d x : ℤ) (ho : d = 2 * Diameter102.mid d + 1) :
+  Diameter102.core d 3 3 x = Diameter102.baseS d - 48 * (x - Diameter102.mid d) * (x - Diameter102.mid d + 2) ∧
+    Diameter102.hub d 3 3 x = Diameter102.rootS d - 8 * (x - Diameter102.mid d) * (7 * (x - Diameter102.mid d) + 5)
+'Diameter102.odd_shift' depends on axioms: [propext, Quot.sound]
+Diameter102.even_shift (d x : ℤ) (he : d = 2 * Diameter102.mid d + 2) :
+  Diameter102.core d 3 3 x = Diameter102.baseS d - 48 * (x - Diameter102.mid d) * (x - Diameter102.mid d + 1) ∧
+    Diameter102.hub d 3 3 x = Diameter102.rootS d - 8 * (x - Diameter102.mid d) * (7 * (x - Diameter102.mid d) - 2)
+'Diameter102.even_shift' depends on axioms: [propext, Quot.sound]
+Diameter102.odd_switch (d : ℤ) (k : ℕ) (ho : d = 2 * Diameter102.mid d + 1) :
+  Diameter102.scoreT d k = Diameter102.scoreS d k + 64 - 16 * 2 ^ k
+'Diameter102.odd_switch' depends on axioms: [propext, Quot.sound]
+Diameter102.even_switch (d : ℤ) (k : ℕ) (he : d = 2 * Diameter102.mid d + 2) :
+  Diameter102.scoreT d k = Diameter102.scoreS d k - 72 * (2 ^ k - 1)
+'Diameter102.even_switch' depends on axioms: [propext, Quot.sound]
+Diameter102.power_ranges (k : ℕ) : k = 0 ∧ 2 ^ k = 1 ∨ k = 1 ∧ 2 ^ k = 2 ∨ k = 2 ∧ 2 ^ k = 4 ∨ 3 ≤ k ∧ 8 ≤ 2 ^ k
+'Diameter102.power_ranges' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.gain_pos (k : ℕ) (hk : 0 < k) : 0 < 2 ^ k - 1
+'Diameter102.gain_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.switch (d : ℤ) (k : ℕ) :
+  (Diameter102.scoreS d k = Diameter102.best d k ↔ d = 2 * Diameter102.mid d + 2 ∨ 2 ≤ k) ∧
+    (Diameter102.scoreT d k = Diameter102.best d k ↔ k = 0 ∨ d = 2 * Diameter102.mid d + 1 ∧ k ≤ 2)
+'Diameter102.switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.six_base_bound (d x : ℤ) : Diameter102.core d 3 3 x ≤ Diameter102.baseS d + 48
+'Diameter102.six_base_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.six_hub_strict (d x : ℤ) (hx : x ≠ Diameter102.mid d) : Diameter102.hub d 3 3 x < Diameter102.rootS d
+'Diameter102.six_hub_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.six_hub_bound (d x : ℤ) : Diameter102.hub d 3 3 x ≤ Diameter102.rootS d
+'Diameter102.six_hub_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.not_central (d x : ℤ) (k : ℕ) (hx : x ≠ Diameter102.mid d) (hx' : x ≠ Diameter102.mid d - 1) :
+  Diameter102.value (Diameter102.core d 3 3 x) (Diameter102.hub d 3 3 x) k < Diameter102.best d k
+'Diameter102.not_central' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.contact_class (d x : ℤ) (k : ℕ) :
+  Diameter102.value (Diameter102.core d 3 3 x) (Diameter102.hub d 3 3 x) k ≤ Diameter102.best d k ∧
+    (Diameter102.value (Diameter102.core d 3 3 x) (Diameter102.hub d 3 3 x) k = Diameter102.best d k ↔
+      Diameter102.Selected d k x)
+'Diameter102.contact_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.six_tail_strict (d x p : ℤ) (k : ℕ) (hk : 0 < k) (hp : 1 ≤ p) (hpx : p < x) :
+  Diameter102.value (Diameter102.core d 3 3 x) (Diameter102.tailRoot d 3 x p) k < Diameter102.scoreS d k
+'Diameter102.six_tail_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.six_class (d x H : ℤ) (k : ℕ) (hd : 25 ≤ d) (hu : 0 < k → Diameter102.RootAt d 3 x H) :
+  Diameter102.value (Diameter102.core d 3 3 x) H k ≤ Diameter102.best d k ∧
+    (Diameter102.value (Diameter102.core d 3 3 x) H k = Diameter102.best d k ↔
+      Diameter102.Selected d k x ∧ (k = 0 ∨ H = Diameter102.hub d 3 3 x))
+'Diameter102.six_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Envelope (d : ℤ) (m l : ℕ) (j x H : ℤ) : Prop
+structure Diameter102.Envelope (d : ℤ) (m l : ℕ) (j x H : ℤ) : Prop
+number of parameters: 6
+fields:
+  Diameter102.Envelope.minLength : 2 ≤ l
+  Diameter102.Envelope.enough : l ≤ m
+  Diameter102.Envelope.arcNonneg : 0 ≤ j
+  Diameter102.Envelope.arcShort : j ≤ ↑l
+  Diameter102.Envelope.cycle : 3 ≤ j + ↑l
+  Diameter102.Envelope.left : 0 ≤ x
+  Diameter102.Envelope.right : x ≤ d - j
+  Diameter102.Envelope.rootNonneg : 0 ≤ H
+  Diameter102.Envelope.inclusion : H ≤ Diameter102.core d (↑l) j x
+  Diameter102.Envelope.four : l = 2 → j = 2 → 2 < m → Diameter102.RootAt d 2 x H
+  Diameter102.Envelope.six : l = 3 → j = 3 → 3 < m → Diameter102.RootAt d 3 x H
+constructor:
+  Diameter102.Envelope.mk {d : ℤ} {m l : ℕ} {j x H : ℤ} (minLength : 2 ≤ l) (enough : l ≤ m) (arcNonneg : 0 ≤ j)
+    (arcShort : j ≤ ↑l) (cycle : 3 ≤ j + ↑l) (left : 0 ≤ x) (right : x ≤ d - j) (rootNonneg : 0 ≤ H)
+    (inclusion : H ≤ Diameter102.core d (↑l) j x) (four : l = 2 → j = 2 → 2 < m → Diameter102.RootAt d 2 x H)
+    (six : l = 3 → j = 3 → 3 < m → Diameter102.RootAt d 3 x H) : Diameter102.Envelope d m l j x H
+Diameter102.optimum (d : ℤ) (m : ℕ) : ℤ
+def Diameter102.optimum : ℤ → ℕ → ℤ :=
+fun d m => if m = 2 then Diameter102.core d 2 2 (Diameter102.balanced d) else Diameter102.best d (m - 3)
+Diameter102.Wins (d : ℤ) (m l : ℕ) (j x H : ℤ) : Prop
+def Diameter102.Wins : ℤ → ℕ → ℕ → ℤ → ℤ → ℤ → Prop :=
+fun d m l j x H =>
+  m = 2 ∧ l = 2 ∧ j = 2 ∧ (x = Diameter102.balanced d ∨ x = Diameter102.mid d) ∨
+    3 ≤ m ∧ l = 3 ∧ j = 3 ∧ Diameter102.Selected d (m - 3) x ∧ (m = 3 ∨ H = Diameter102.hub d 3 3 x)
+Diameter102.classify (d : ℤ) (m l : ℕ) (j x H : ℤ) (hd : 25 ≤ d) (h : Diameter102.Envelope d m l j x H) :
+  Diameter102.value (Diameter102.core d (↑l) j x) H (m - l) ≤ Diameter102.optimum d m ∧
+    (Diameter102.value (Diameter102.core d (↑l) j x) H (m - l) = Diameter102.optimum d m ↔ Diameter102.Wins d m l j x H)
+'Diameter102.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.balanced_ok (d : ℤ) (hd : 25 ≤ d) : Diameter102.Envelope d 2 2 2 (Diameter102.balanced d) 0
+'Diameter102.balanced_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.centers_ok (d x : ℤ) (m : ℕ) (hd : 25 ≤ d) (hm : 3 ≤ m)
+  (hx : x = Diameter102.mid d ∨ x = Diameter102.mid d - 1) : Diameter102.Envelope d m 3 3 x (Diameter102.hub d 3 3 x)
+'Diameter102.centers_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.achieved (d : ℤ) (m : ℕ) (hd : 25 ≤ d) (hm : 2 ≤ m) :
+  ∃ l j x H,
+    Diameter102.Envelope d m l j x H ∧
+      Diameter102.value (Diameter102.core d (↑l) j x) H (m - l) = Diameter102.optimum d m
+'Diameter102.achieved' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.depth_gap (d : ℤ) (hd : 25 ≤ d) (ho : d = 2 * Diameter102.mid d + 1) :
+  max 1 (max (Diameter102.mid d) (d - 3 - Diameter102.mid d)) =
+    max 1 (max (Diameter102.mid d - 1) (d - 3 - (Diameter102.mid d - 1))) + 1
+'Diameter102.depth_gap' depends on axioms: [propext, Quot.sound]
+Diameter102.pull_strict (D E a b : ℤ) (ha : 2 ≤ a) (hb : 2 ≤ b) : D + E + a * b < D - a + (E - b) + 1 + 2 * a * b
+'Diameter102.pull_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.move_strict (P Q : ℤ) (a b : ℕ) (hp : 0 < P) (hq : 0 < Q) (ha : 0 < a) (hb : 0 < b) :
+  P * 2 ^ a + Q * 2 ^ b < max (P + Q * 2 ^ (a + b)) (P * 2 ^ (a + b) + Q)
+'Diameter102.move_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.core_partition (d l j x : ℤ) :
+  have r := d - j - x;
+  have g := j + l;
+  Diameter102.core d l j x =
+    4 * (x * (x + 1) + r * (r + 1)) + 8 * (g ^ 2 - g + 1) + 4 * (x + r) * Diameter102.A2 l j +
+      4 * x * r * Diameter102.B2 l j
+'Diameter102.core_partition' depends on axioms: [propext, Quot.sound]
+Diameter102.coincident_contacts (l : ℤ) : Diameter102.B2 l 0 = Diameter102.A2 l 0
+'Diameter102.coincident_contacts' depends on axioms: [propext, Quot.sound]
+Diameter102.gaps (a b c : ℤ) : ℤ
+Diameter102.equal_arcs (q z : ℤ) :
+  Diameter102.gaps z (2 * q - z) 0 = Diameter102.A2 q q - 2 * z * (2 * q - z) ∧
+    Diameter102.gaps (q - z) (q + z) 0 = Diameter102.B2 q q + 2 * z ^ 2 ∧
+      Diameter102.gaps z (q - z) q = Diameter102.B2 q q - 2 * z * (q - z)
+'Diameter102.equal_arcs' depends on axioms: [propext, Quot.sound]
+Diameter102.leaf_scale (C H : ℤ) (k : ℕ) : 8 * (C - H + 2 ^ k * H + ↑k) = Diameter102.value (8 * C) (8 * H) k
+'Diameter102.leaf_scale' depends on axioms: [propext, Quot.sound]
+Diameter102.compare_counts (d : ℤ) (m l : ℕ) (j x C H : ℤ) (hd : 25 ≤ d) (he : Diameter102.Envelope d m l j x (8 * H))
+  (hc : 8 * C = Diameter102.core d (↑l) j x) :
+  have k := m - l;
+  have v := C - H + 2 ^ k * H + ↑k;
+  8 * v ≤ Diameter102.optimum d m ∧ (8 * v = Diameter102.optimum d m ↔ Diameter102.Wins d m l j x (8 * H))
+'Diameter102.compare_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.off_strict (d x z : ℤ) (k : ℕ) (hd : 25 ≤ d) (hk : 0 < k) (hz : 0 < z) (hzq : z < 3) (hr : 0 ≤ d - 3 - x)
+  (hl : d - 3 - x ≤ x) :
+  Diameter102.value (Diameter102.core d 3 3 x) (Diameter102.arcRoot d 3 x z) k < Diameter102.best d k
+'Diameter102.off_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.center_distances (d x : ℤ) (hd : 25 ≤ d) (hx : x = Diameter102.mid d ∨ x = Diameter102.mid d - 1) :
+  1 ≤ x ∧ 1 ≤ d - 3 - x ∧ max x (d - x) ≤ d - 1 ∧ max x (d - 3 - x) + 3 ≤ d
+'Diameter102.center_distances' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.adjacent_orders (d : ℤ) (ho : d = 2 * Diameter102.mid d + 1) :
+  Diameter102.scoreT d 1 = Diameter102.scoreS d 1 + 32 ∧
+    Diameter102.scoreT d 2 = Diameter102.scoreS d 2 ∧ Diameter102.scoreS d 3 = Diameter102.scoreT d 3 + 64
+'Diameter102.adjacent_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.OneCycle {V : Type} (G : SimpleGraph V) : Prop
+def Diameter102.Graph.OneCycle : {V : Type} → SimpleGraph V → Prop :=
+fun {V} G => ∃ u c, c.IsCycle ∧ ∀ (v : V) (p : G.Walk v v), p.IsCycle → ∀ (e : Sym2 V), e ∈ p.edges ↔ e ∈ c.edges
+Diameter102.Graph.Eligible {V : Type} (G : SimpleGraph V) (d : ℕ) : Prop
+def Diameter102.Graph.Eligible : {V : Type} → SimpleGraph V → ℕ → Prop :=
+fun {V} G d => G.Connected ∧ Diameter102.Graph.OneCycle G ∧ G.diam = d
+Diameter102.Graph.count {V : Type} [Finite V] (G : SimpleGraph V) : ℕ
+def Diameter102.Graph.count : {V : Type} → [Finite V] → SimpleGraph V → ℕ :=
+fun {V} [Finite V] G => Nat.card { s // (SimpleGraph.induce s G).Connected }
+Diameter102.Graph.model (n d a j l : ℕ) : SimpleGraph (Fin n)
+def Diameter102.Graph.model : (n : ℕ) → ℕ → ℕ → ℕ → ℕ → SimpleGraph (Fin n) :=
+fun n d a j l =>
+  SimpleGraph.fromRel fun x y =>
+    ↑x + 1 = ↑y ∧ ↑y ≤ d ∨
+      ↑x = a ∧ ↑y = d + 1 ∨ d < ↑x ∧ ↑x + 1 = ↑y ∧ ↑y < d + l ∨ ↑x + 1 = d + l ∧ ↑y = a + j ∨ ↑x = a ∧ d + l ≤ ↑y
+Diameter102.Graph.S (n d : ℕ) : SimpleGraph (Fin n)
+def Diameter102.Graph.S : (n : ℕ) → ℕ → SimpleGraph (Fin n) :=
+fun n d => Diameter102.Graph.model n d ((d - 1) / 2) 3 3
+Diameter102.Graph.T (n d : ℕ) : SimpleGraph (Fin n)
+def Diameter102.Graph.T : (n : ℕ) → ℕ → SimpleGraph (Fin n) :=
+fun n d => Diameter102.Graph.model n d ((d - 3) / 2) 3 3
+Diameter102.Graph.Four (n d : ℕ) : SimpleGraph (Fin n)
+def Diameter102.Graph.Four : (n : ℕ) → ℕ → SimpleGraph (Fin n) :=
+fun n d => Diameter102.Graph.model n d ((d - 1) / 2) 2 2
+Diameter102.Graph.Listed {n : ℕ} (d : ℕ) (G : SimpleGraph (Fin n)) : Prop
+def Diameter102.Graph.Listed : {n : ℕ} → ℕ → SimpleGraph (Fin n) → Prop :=
+fun {n} d G =>
+  n = d + 2 ∧ Nonempty (G ≃g Diameter102.Graph.Four n d) ∨
+    d + 3 ≤ n ∧ (d % 2 = 0 ∨ d + 5 ≤ n) ∧ Nonempty (G ≃g Diameter102.Graph.S n d) ∨
+      d % 2 = 1 ∧ d + 3 ≤ n ∧ n ≤ d + 5 ∧ Nonempty (G ≃g Diameter102.Graph.T n d)
+Diameter102.Graph.Full : Prop
+def Diameter102.Graph.Full : Prop :=
+∀ (d n : ℕ),
+  25 ≤ d →
+    d + 2 ≤ n →
+      (∃ G, Diameter102.Graph.Eligible G d ∧ 8 * ↑(Diameter102.Graph.count G) = Diameter102.optimum (↑d) (n - d)) ∧
+        (∀ (G : SimpleGraph (Fin n)),
+            (Diameter102.Graph.Eligible G d → 8 * ↑(Diameter102.Graph.count G) ≤ Diameter102.optimum (↑d) (n - d)) ∧
+              (Diameter102.Graph.Eligible G d ∧ 8 * ↑(Diameter102.Graph.count G) = Diameter102.optimum (↑d) (n - d) ↔
+                Diameter102.Graph.Listed d G)) ∧
+          (d % 2 = 1 → n = d + 5 → ¬Nonempty (Diameter102.Graph.S n d ≃g Diameter102.Graph.T n d))
+Diameter102.Graph.bridge_iff_off {V : Type} {G : SimpleGraph V} (hG : Diameter102.Graph.OneCycle G) {v : V}
+  (c : G.Walk v v) (hc : c.IsCycle) {e : Sym2 V} (he : e ∈ G.edgeSet) : G.IsBridge e ↔ e ∉ c.edges
+'Diameter102.Graph.bridge_iff_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.cycle_support {V : Type} [Finite V] {G : SimpleGraph V} (h : G.Connected)
+  (hn : Nat.card ↑G.edgeSet = Nat.card V) {u v : V} {c : G.Walk u u} {p : G.Walk v v} (hc : c.IsCycle) (hp : p.IsCycle)
+  {e : Sym2 V} (he : e ∈ c.edges) : e ∈ p.edges
+'Diameter102.Graph.cycle_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.one_of_edges {V : Type} [Finite V] {G : SimpleGraph V} (h : G.Connected)
+  (hn : Nat.card ↑G.edgeSet = Nat.card V) : Diameter102.Graph.OneCycle G
+'Diameter102.Graph.one_of_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.dest (d a j l x : ℕ) : ℕ
+Diameter102.Graph.model_edges {n d a j l : ℕ} (hn : d + l ≤ n) (hl : 2 ≤ l) (ha : a + j ≤ d) (hg : 3 ≤ j + l) :
+  Nat.card ↑(Diameter102.Graph.model n d a j l).edgeSet = Nat.card (Fin n)
+'Diameter102.Graph.model_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.model_one {n d a j l : ℕ} (hn : d + l ≤ n) (hl : 2 ≤ l) (ha : a + j ≤ d) (hg : 3 ≤ j + l)
+  (h : (Diameter102.Graph.model n d a j l).Connected) : Diameter102.Graph.OneCycle (Diameter102.Graph.model n d a j l)
+'Diameter102.Graph.model_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.edges_of_one {V : Type} [Finite V] {G : SimpleGraph V} (h : G.Connected)
+  (hc : Diameter102.Graph.OneCycle G) : Nat.card ↑G.edgeSet = Nat.card V
+'Diameter102.Graph.edges_of_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.Gap (n : ℕ) : Type
+Diameter102.Cycle.gap_card (n : ℕ) : Nat.card (Diameter102.Cycle.Gap n) = n.choose 2
+'Diameter102.Cycle.gap_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.gap_twice (n : ℕ) : 2 * ↑(n.choose 2) = ↑n * (↑n - 1)
+'Diameter102.Cycle.gap_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.gap_ext {n : ℕ} {p q : Diameter102.Cycle.Gap n} (hh : ↑p.fst = ↑q.fst) (hl : ↑p.snd = ↑q.snd) : p = q
+'Diameter102.Cycle.gap_ext' depends on axioms: [propext]
+Diameter102.Cycle.segment {g : ℕ} (p : Diameter102.Cycle.Gap g) : Set (Fin g)
+Diameter102.Cycle.segment_inj {g : ℕ} : Function.Injective Diameter102.Cycle.segment
+'Diameter102.Cycle.segment_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.hi_mem {g : ℕ} (p : Diameter102.Cycle.Gap g) : p.fst ∈ Diameter102.Cycle.segment p
+'Diameter102.Cycle.hi_mem' does not depend on any axioms
+Diameter102.Cycle.zero_not_mem {g : ℕ} (p : Diameter102.Cycle.Gap g) (h : 0 < g) : ⟨0, h⟩ ∉ Diameter102.Cycle.segment p
+'Diameter102.Cycle.zero_not_mem' does not depend on any axioms
+Diameter102.Cycle.segment_ne_compl {g : ℕ} (p q : Diameter102.Cycle.Gap g) :
+  Diameter102.Cycle.segment p ≠ (Diameter102.Cycle.segment q)ᶜ
+'Diameter102.Cycle.segment_ne_compl' does not depend on any axioms
+Diameter102.Cycle.segment_nonempty {g : ℕ} (p : Diameter102.Cycle.Gap g) : (Diameter102.Cycle.segment p).Nonempty
+'Diameter102.Cycle.segment_nonempty' does not depend on any axioms
+Diameter102.Cycle.segment_ne_univ {g : ℕ} (p : Diameter102.Cycle.Gap g) : Diameter102.Cycle.segment p ≠ Set.univ
+'Diameter102.Cycle.segment_ne_univ' does not depend on any axioms
+Diameter102.Cycle.compl_ne_univ {g : ℕ} (p : Diameter102.Cycle.Gap g) : (Diameter102.Cycle.segment p)ᶜ ≠ Set.univ
+'Diameter102.Cycle.compl_ne_univ' does not depend on any axioms
+Diameter102.Cycle.arcs (g : ℕ) : Set (Set (Fin g))
+Diameter102.Cycle.arcs_card (g : ℕ) : (Diameter102.Cycle.arcs g).ncard = g.choose 2 + g.choose 2 + 1
+'Diameter102.Cycle.arcs_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.rooted {g : ℕ} (x : Fin g) : Set (Set (Fin g))
+Diameter102.Cycle.pick {g : ℕ} (x : Fin g) (p : Diameter102.Cycle.Gap g) : Set (Fin g)
+Diameter102.Cycle.pick_inj {g : ℕ} (x : Fin g) : Function.Injective (Diameter102.Cycle.pick x)
+'Diameter102.Cycle.pick_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.rooted_eq {g : ℕ} (x : Fin g) :
+  Diameter102.Cycle.rooted x = insert Set.univ (Set.range (Diameter102.Cycle.pick x))
+'Diameter102.Cycle.rooted_eq' depends on axioms: [propext, Quot.sound]
+Diameter102.Cycle.rooted_card {g : ℕ} (x : Fin g) : (Diameter102.Cycle.rooted x).ncard = g.choose 2 + 1
+'Diameter102.Cycle.rooted_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.first {g : ℕ} (x : Fin g) : Fin g
+Diameter102.Cycle.cross {g : ℕ} (x : Fin g) (p : Fin ↑x × Fin (g - ↑x)) : Diameter102.Cycle.Gap g
+Diameter102.Cycle.cross_inj {g : ℕ} (x : Fin g) : Function.Injective (Diameter102.Cycle.cross x)
+'Diameter102.Cycle.cross_inj' depends on axioms: [propext, Quot.sound]
+Diameter102.Cycle.cross_iff {g : ℕ} (x : Fin g) (p : Diameter102.Cycle.Gap g) :
+  x ∈ Diameter102.Cycle.segment p ↔ p ∈ Set.range (Diameter102.Cycle.cross x)
+'Diameter102.Cycle.cross_iff' depends on axioms: [propext, Quot.sound]
+Diameter102.Cycle.rooted_sdiff {g : ℕ} (x : Fin g) :
+  Diameter102.Cycle.rooted x \ Diameter102.Cycle.rooted (Diameter102.Cycle.first x) =
+    Set.range (Diameter102.Cycle.segment ∘ Diameter102.Cycle.cross x)
+'Diameter102.Cycle.rooted_sdiff' depends on axioms: [propext, Quot.sound]
+Diameter102.Cycle.both_card {g : ℕ} (x : Fin g) :
+  2 * ↑(Diameter102.Cycle.rooted (Diameter102.Cycle.first x) ∩ Diameter102.Cycle.rooted x).ncard =
+    Diameter102.B2 (↑g - ↑↑x) ↑↑x
+'Diameter102.Cycle.both_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.one_card {g : ℕ} (x : Fin g) : 2 * ↑(Diameter102.Cycle.rooted x).ncard = Diameter102.A2 (↑g - ↑↑x) ↑↑x
+'Diameter102.Cycle.one_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.all_card (g : ℕ) : ↑(Diameter102.Cycle.arcs g).ncard = ↑g ^ 2 - ↑g + 1
+'Diameter102.Cycle.all_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.run {n : ℕ} (p : Diameter102.Cycle.Gap (n + 1)) : Set (Fin n)
+Diameter102.Cycle.run_mem {n : ℕ} (p : Diameter102.Cycle.Gap (n + 1)) : ⟨↑p.snd, ⋯⟩ ∈ Diameter102.Cycle.run p
+'Diameter102.Cycle.run_mem' depends on axioms: [propext, Quot.sound]
+Diameter102.Cycle.run_inj {n : ℕ} : Function.Injective Diameter102.Cycle.run
+'Diameter102.Cycle.run_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.initial {n : ℕ} (j : Fin n) : Set (Fin n)
+Diameter102.Cycle.initial_inj {n : ℕ} : Function.Injective Diameter102.Cycle.initial
+'Diameter102.Cycle.initial_inj' depends on axioms: [propext, Quot.sound]
+Diameter102.Cycle.glued {V : Type} (C : Set (Set V)) (a : V) (n : ℕ) : Set (Set V × Set (Fin n))
+Diameter102.Cycle.glued_card {V : Type} [Finite V] (C : Set (Set V)) (a : V) (n : ℕ) :
+  (Diameter102.Cycle.glued C a n).ncard = C.ncard + {t | t ∈ C ∧ a ∈ t}.ncard * n
+'Diameter102.Cycle.glued_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.extension {V : Type} (C : Set (Set V)) (a : V) (n : ℕ) : Set (Set (V ⊕ Fin n))
+Diameter102.Cycle.extension_card {V : Type} [Finite V] (C : Set (Set V)) (a : V) (n : ℕ) :
+  (Diameter102.Cycle.extension C a n).ncard = C.ncard + {t | t ∈ C ∧ a ∈ t}.ncard * n + (n + 1).choose 2
+'Diameter102.Cycle.extension_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.extension_root {V : Type} (C : Set (Set V)) (a b : V) (n : ℕ) :
+  {t | t ∈ Diameter102.Cycle.extension C a n ∧ Sum.inl b ∈ t} =
+    ⇑Set.sumEquiv.symm '' Diameter102.Cycle.glued {t | t ∈ C ∧ b ∈ t} a n
+'Diameter102.Cycle.extension_root' depends on axioms: [propext, Quot.sound]
+Diameter102.Cycle.extension_root_card {V : Type} [Finite V] (C : Set (Set V)) (a b : V) (n : ℕ) :
+  {t | t ∈ Diameter102.Cycle.extension C a n ∧ Sum.inl b ∈ t}.ncard =
+    {t | t ∈ C ∧ b ∈ t}.ncard + ({t | t ∈ C ∧ a ∈ t} ∩ {t | t ∈ C ∧ b ∈ t}).ncard * n
+'Diameter102.Cycle.extension_root_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.family {g : ℕ} (x : Fin g) (L R : ℕ) : Set (Set ((Fin g ⊕ Fin L) ⊕ Fin R))
+Diameter102.Cycle.family_card {g : ℕ} (x : Fin g) (L R : ℕ) :
+  (Diameter102.Cycle.family x L R).ncard =
+    (Diameter102.Cycle.arcs g).ncard + (Diameter102.Cycle.rooted (Diameter102.Cycle.first x)).ncard * L +
+          (L + 1).choose 2 +
+        ((Diameter102.Cycle.rooted x).ncard +
+            (Diameter102.Cycle.rooted (Diameter102.Cycle.first x) ∩ Diameter102.Cycle.rooted x).ncard * L) *
+          R +
+      (R + 1).choose 2
+'Diameter102.Cycle.family_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.family_core {g : ℕ} (x : Fin g) (L R : ℕ) :
+  8 * ↑(Diameter102.Cycle.family x L R).ncard = Diameter102.core (↑L + ↑↑x + ↑R) (↑g - ↑↑x) ↑↑x ↑L
+'Diameter102.Cycle.family_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.family_core_arcs (j l L R : ℕ) (hl : 0 < l) :
+  8 * ↑(Diameter102.Cycle.family ⟨j, ⋯⟩ L R).ncard = Diameter102.core (↑L + ↑j + ↑R) ↑l ↑j ↑L
+'Diameter102.Cycle.family_core_arcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.extension_both {V : Type} [Finite V] (C : Set (Set V)) (a b : V) (n : ℕ) :
+  ({t | t ∈ Diameter102.Cycle.extension C a n ∧ Sum.inl b ∈ t} ∩
+        {t | t ∈ Diameter102.Cycle.extension C a n ∧ Sum.inl a ∈ t}).ncard =
+    ({t | t ∈ C ∧ a ∈ t} ∩ {t | t ∈ C ∧ b ∈ t}).ncard * (n + 1)
+'Diameter102.Cycle.extension_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.family_hub {g : ℕ} (x : Fin g) (L R : ℕ) :
+  8 * ↑{t | t ∈ Diameter102.Cycle.family x L R ∧ Sum.inl (Sum.inl (Diameter102.Cycle.first x)) ∈ t}.ncard =
+    Diameter102.hub (↑L + ↑↑x + ↑R) (↑g - ↑↑x) ↑↑x ↑L
+'Diameter102.Cycle.family_hub' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.Stable {V : Type} (G : SimpleGraph V) (s : Set V) (P : V → Prop) : Prop
+Diameter102.Cycle.conn_crit {V : Type} {G : SimpleGraph V} {s : Set V} :
+  (SimpleGraph.induce s G).Connected ↔
+    s.Nonempty ∧ ∀ (P : V → Prop), Diameter102.Cycle.Stable G s P → ∀ u ∈ s, ∀ v ∈ s, P u ↔ P v
+'Diameter102.Cycle.conn_crit' depends on axioms: [propext, Quot.sound]
+Diameter102.Cycle.Band {n : ℕ} (t : Set (Fin n)) : Prop
+Diameter102.Cycle.band_endpoints {n : ℕ} {t : Set (Fin n)} (h : t.Nonempty) (hc : Diameter102.Cycle.Band t) :
+  ∃ i k, ↑i ≤ ↑k ∧ ∀ (j : Fin n), j ∈ t ↔ ↑i ≤ ↑j ∧ ↑j ≤ ↑k
+'Diameter102.Cycle.band_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.band_segment {n : ℕ} {t : Set (Fin n)} (h : t.Nonempty) (hc : Diameter102.Cycle.Band t)
+  (hz : ∀ i ∈ t, 0 < ↑i) : t ∈ Set.range Diameter102.Cycle.segment
+'Diameter102.Cycle.band_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.band_run {n : ℕ} {t : Set (Fin n)} (h : t.Nonempty) (hc : Diameter102.Cycle.Band t) :
+  t ∈ Set.range Diameter102.Cycle.run
+'Diameter102.Cycle.band_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.Step {n : ℕ} (t : Set (Fin n)) (P : Fin n → Prop) : Prop
+Diameter102.Cycle.steps {n : ℕ} {t : Set (Fin n)} {P : Fin n → Prop} (h : Diameter102.Cycle.Step t P) (i j : Fin n)
+  (hle : ↑i ≤ ↑j) (hmem : ∀ (k : Fin n), ↑i ≤ ↑k → ↑k ≤ ↑j → k ∈ t) : P i ↔ P j
+'Diameter102.Cycle.steps' depends on axioms: [propext, Quot.sound]
+Diameter102.Cycle.steps_band {n : ℕ} {t : Set (Fin n)} {P : Fin n → Prop} (h : Diameter102.Cycle.Step t P)
+  (hc : Diameter102.Cycle.Band t) (i : Fin n) (hi : i ∈ t) (j : Fin n) (hj : j ∈ t) : P i ↔ P j
+'Diameter102.Cycle.steps_band' depends on axioms: [propext, Quot.sound]
+Diameter102.Cycle.circle (n : ℕ) : SimpleGraph (Fin n)
+Diameter102.Cycle.circle_step {n : ℕ} {t : Set (Fin n)} {P : Fin n → Prop}
+  (h : Diameter102.Cycle.Stable (Diameter102.Cycle.circle n) t P) : Diameter102.Cycle.Step t P
+'Diameter102.Cycle.circle_step' depends on axioms: [propext, Quot.sound]
+Diameter102.Cycle.split_stable {n : ℕ} {t : Set (Fin n)} (a b : Fin n) (hab : ↑a ≤ ↑b) (ha : a ∉ t) (hb : b ∉ t) :
+  Diameter102.Cycle.Stable (Diameter102.Cycle.circle n) t fun i => ↑a < ↑i ∧ ↑i < ↑b
+'Diameter102.Cycle.split_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.circle_to_arcs {n : ℕ} {t : Set (Fin n)}
+  (h : (SimpleGraph.induce t (Diameter102.Cycle.circle n)).Connected) : t ∈ Diameter102.Cycle.arcs n
+'Diameter102.Cycle.circle_to_arcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.compl_connected {n : ℕ} (p : Diameter102.Cycle.Gap n) :
+  (SimpleGraph.induce (Diameter102.Cycle.segment p)ᶜ (Diameter102.Cycle.circle n)).Connected
+'Diameter102.Cycle.compl_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.circle_iff {n : ℕ} (hn : 0 < n) (t : Set (Fin n)) :
+  (SimpleGraph.induce t (Diameter102.Cycle.circle n)).Connected ↔ t ∈ Diameter102.Cycle.arcs n
+'Diameter102.Cycle.circle_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.link {V : Type} (G : SimpleGraph V) (a : V) (n : ℕ) : V ⊕ Fin n → V ⊕ Fin n → Prop
+Diameter102.Cycle.addTail {V : Type} (G : SimpleGraph V) (a : V) (n : ℕ) : SimpleGraph (V ⊕ Fin n)
+Diameter102.Cycle.connSets {V : Type} (G : SimpleGraph V) : Set (Set V)
+Diameter102.Cycle.pairSet {V : Type} {n : ℕ} (s : Set V) (t : Set (Fin n)) : Set (V ⊕ Fin n)
+Diameter102.Cycle.left_mem {V : Type} {n : ℕ} {t : Set (Fin n)} {s : Set V} {x : V} :
+  Sum.inl x ∈ Diameter102.Cycle.pairSet s t ↔ x ∈ s
+'Diameter102.Cycle.left_mem' depends on axioms: [propext, Quot.sound]
+Diameter102.Cycle.right_mem {V : Type} {n : ℕ} {t : Set (Fin n)} {s : Set V} {i : Fin n} :
+  Sum.inr i ∈ Diameter102.Cycle.pairSet s t ↔ i ∈ t
+'Diameter102.Cycle.right_mem' depends on axioms: [propext, Quot.sound]
+Diameter102.Cycle.tail_step {V : Type} {G : SimpleGraph V} {a : V} {n : ℕ} {t : Set (Fin n)} {s : Set V}
+  {P : V ⊕ Fin n → Prop}
+  (h : Diameter102.Cycle.Stable (Diameter102.Cycle.addTail G a n) (Diameter102.Cycle.pairSet s t) P) :
+  Diameter102.Cycle.Step t fun i => P (Sum.inr i)
+'Diameter102.Cycle.tail_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.tail_cut {V : Type} {G : SimpleGraph V} {a : V} {n : ℕ} {t : Set (Fin n)} {s : Set V} (k : Fin n)
+  (hk : k ∉ t) :
+  Diameter102.Cycle.Stable (Diameter102.Cycle.addTail G a n) (Diameter102.Cycle.pairSet s t)
+    (Sum.elim (fun x => False) fun i => ↑k < ↑i)
+'Diameter102.Cycle.tail_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.tail_band {V : Type} {G : SimpleGraph V} {a : V} {n : ℕ} {t : Set (Fin n)} {s : Set V}
+  (h : (SimpleGraph.induce (Diameter102.Cycle.pairSet s t) (Diameter102.Cycle.addTail G a n)).Connected) :
+  Diameter102.Cycle.Band t
+'Diameter102.Cycle.tail_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.base_conn {V : Type} {G : SimpleGraph V} {a : V} {n : ℕ} {t : Set (Fin n)} {s : Set V}
+  (h : (SimpleGraph.induce (Diameter102.Cycle.pairSet s t) (Diameter102.Cycle.addTail G a n)).Connected)
+  (hs : s.Nonempty) : (SimpleGraph.induce s G).Connected
+'Diameter102.Cycle.base_conn' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.tail_contact {V : Type} {G : SimpleGraph V} {a : V} {n : ℕ} {t : Set (Fin n)} {s : Set V}
+  (h : (SimpleGraph.induce (Diameter102.Cycle.pairSet s t) (Diameter102.Cycle.addTail G a n)).Connected)
+  (hs : s.Nonempty) (ht : t.Nonempty) : a ∈ s
+'Diameter102.Cycle.tail_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.tail_initial {V : Type} {G : SimpleGraph V} {a : V} {n : ℕ} {t : Set (Fin n)} {s : Set V}
+  (h : (SimpleGraph.induce (Diameter102.Cycle.pairSet s t) (Diameter102.Cycle.addTail G a n)).Connected)
+  (hs : s.Nonempty) (ht : t.Nonempty) : t ∈ Set.range Diameter102.Cycle.initial
+'Diameter102.Cycle.tail_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.pair_to_extension {V : Type} {G : SimpleGraph V} {a : V} {n : ℕ} {t : Set (Fin n)} {s : Set V}
+  (h : (SimpleGraph.induce (Diameter102.Cycle.pairSet s t) (Diameter102.Cycle.addTail G a n)).Connected) :
+  (s, t) ∈ Diameter102.Cycle.glued (Diameter102.Cycle.connSets G) a n ∪ {∅} ×ˢ Set.range Diameter102.Cycle.run
+'Diameter102.Cycle.pair_to_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.run_connected {V : Type} {n : ℕ} (G : SimpleGraph V) (a : V) (p : Diameter102.Cycle.Gap (n + 1)) :
+  (SimpleGraph.induce (Diameter102.Cycle.pairSet ∅ (Diameter102.Cycle.run p))
+      (Diameter102.Cycle.addTail G a n)).Connected
+'Diameter102.Cycle.run_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.glued_connected {V : Type} {G : SimpleGraph V} {a : V} {n : ℕ} {t : Set (Fin n)} {s : Set V}
+  (h : (s, t) ∈ Diameter102.Cycle.glued (Diameter102.Cycle.connSets G) a n) :
+  (SimpleGraph.induce (Diameter102.Cycle.pairSet s t) (Diameter102.Cycle.addTail G a n)).Connected
+'Diameter102.Cycle.glued_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.addTail_connSets {V : Type} (G : SimpleGraph V) (a : V) (n : ℕ) :
+  Diameter102.Cycle.connSets (Diameter102.Cycle.addTail G a n) =
+    Diameter102.Cycle.extension (Diameter102.Cycle.connSets G) a n
+'Diameter102.Cycle.addTail_connSets' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.CSets.{u_1} {V : Type u_1} (G : SimpleGraph V) : Type u_1
+Diameter102.Through.{u_1} {V : Type u_1} (G : SimpleGraph V) (r : V) : Type u_1
+Diameter102.Avoid.{u_1} {V : Type u_1} (G : SimpleGraph V) (r : V) : Type u_1
+Diameter102.N.{u_1} {V : Type u_1} (G : SimpleGraph V) : ℤ
+Diameter102.H.{u_1} {V : Type u_1} (G : SimpleGraph V) (r : V) : ℤ
+Diameter102.hang.{u_1} {V : Type u_1} (G : SimpleGraph V) (r : V) (k : ℕ) : SimpleGraph (V ⊕ Fin k)
+Diameter102.throughEquiv.{u_1} {V : Type u_1} (G : SimpleGraph V) (r : V) (k : ℕ) :
+  Diameter102.Through (Diameter102.hang G r k) (Sum.inl r) ≃ Diameter102.Through G r × Set (Fin k)
+Diameter102.avoidEquiv.{u_1} {V : Type u_1} (G : SimpleGraph V) (r : V) (k : ℕ) :
+  Diameter102.Avoid G r ⊕ Fin k ≃ Diameter102.Avoid (Diameter102.hang G r k) (Sum.inl r)
+Diameter102.count_split.{u_1} {V : Type u_1} (G : SimpleGraph V) (r : V) [Finite V] :
+  Diameter102.N G = Diameter102.H G r + ↑(Nat.card (Diameter102.Avoid G r))
+'Diameter102.count_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.H_hang.{u_1} {V : Type u_1} (G : SimpleGraph V) (r : V) (k : ℕ) :
+  Diameter102.H (Diameter102.hang G r k) (Sum.inl r) = 2 ^ k * Diameter102.H G r
+'Diameter102.H_hang' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.N_hang.{u_1} {V : Type u_1} (G : SimpleGraph V) (r : V) (k : ℕ) [Finite V] :
+  Diameter102.N (Diameter102.hang G r k) = Diameter102.N G - Diameter102.H G r + 2 ^ k * Diameter102.H G r + ↑k
+'Diameter102.N_hang' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.N_hang_zero.{u_1} {V : Type u_1} (G : SimpleGraph V) (r : V) [Finite V] :
+  Diameter102.N (Diameter102.hang G r 0) = Diameter102.N G
+'Diameter102.N_hang_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.compare_hang.{u_1} {V : Type u_1} (G : SimpleGraph V) (r : V) [Finite V] (d : ℤ) (m l : ℕ) (j x : ℤ)
+  (hd : 25 ≤ d) (he : Diameter102.Envelope d m l j x (8 * Diameter102.H G r))
+  (hc : 8 * Diameter102.N G = Diameter102.core d (↑l) j x) :
+  8 * Diameter102.N (Diameter102.hang G r (m - l)) ≤ Diameter102.optimum d m ∧
+    (8 * Diameter102.N (Diameter102.hang G r (m - l)) = Diameter102.optimum d m ↔
+      Diameter102.Wins d m l j x (8 * Diameter102.H G r))
+'Diameter102.compare_hang' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.cSetsIso.{u_1, u_2} {V : Type u_1} {W : Type u_2} {G : SimpleGraph V} {F : SimpleGraph W}
+  (e : G ≃g F) : Diameter102.CSets G ≃ Diameter102.CSets F
+Diameter102.Graph.N_iso.{u_1, u_2} {V : Type u_1} {W : Type u_2} {G : SimpleGraph V} {F : SimpleGraph W} (e : G ≃g F) :
+  Diameter102.N G = Diameter102.N F
+'Diameter102.Graph.N_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.H_iso.{u_1, u_2} {V : Type u_1} {W : Type u_2} {G : SimpleGraph V} {F : SimpleGraph W} (e : G ≃g F)
+  (x : V) : Diameter102.H G x = Diameter102.H F (e x)
+'Diameter102.Graph.H_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.count_iso {V W : Type} [Finite V] [Finite W] {G : SimpleGraph V} {F : SimpleGraph W} (e : G ≃g F) :
+  Diameter102.Graph.count G = Diameter102.Graph.count F
+'Diameter102.Graph.count_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.modelHangIso {n d a j l : ℕ} (hn : d + l ≤ n) (hl : 2 ≤ l) (ha : a + j ≤ d) :
+  Diameter102.Graph.model n d a j l ≃g Diameter102.hang (Diameter102.Graph.model (d + l) d a j l) ⟨a, ⋯⟩ (n - (d + l))
+Diameter102.Graph.N_model {n d a j l : ℕ} (hn : d + l ≤ n) (hl : 2 ≤ l) (ha : a + j ≤ d) :
+  have C := Diameter102.Graph.model (d + l) d a j l;
+  have r := ⟨a, ⋯⟩;
+  Diameter102.N (Diameter102.Graph.model n d a j l) =
+    Diameter102.N C - Diameter102.H C r + 2 ^ (n - (d + l)) * Diameter102.H C r + ↑(n - (d + l))
+'Diameter102.Graph.N_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.modelHangIso_symm_inl {n d a j l : ℕ} (hn : d + l ≤ n) (hl : 2 ≤ l) (ha : a + j ≤ d)
+  (v : Fin (d + l)) : (Diameter102.Graph.modelHangIso hn hl ha).symm (Sum.inl v) = ⟨↑v, ⋯⟩
+'Diameter102.Graph.modelHangIso_symm_inl' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.H_model {n d a j l : ℕ} (hn : d + l ≤ n) (hl : 2 ≤ l) (ha : a + j ≤ d) :
+  Diameter102.H (Diameter102.Graph.model n d a j l) ⟨a, ⋯⟩ =
+    2 ^ (n - (d + l)) * Diameter102.H (Diameter102.Graph.model (d + l) d a j l) ⟨a, ⋯⟩
+'Diameter102.Graph.H_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.count_model_scaled {n d a j l : ℕ} (hn : d + l ≤ n) (hl : 2 ≤ l) (ha : a + j ≤ d) :
+  have C := Diameter102.Graph.model (d + l) d a j l;
+  have r := ⟨a, ⋯⟩;
+  8 * ↑(Diameter102.Graph.count (Diameter102.Graph.model n d a j l)) =
+    Diameter102.value (8 * Diameter102.N C) (8 * Diameter102.H C r) (n - d - l)
+'Diameter102.Graph.count_model_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.compare_model {n d a j l : ℕ} (hn : d + l ≤ n) (hl : 2 ≤ l) (ha : a + j ≤ d) (hd : 25 ≤ d)
+  (he :
+    Diameter102.Envelope (↑d) (n - d) l (↑j) (↑a) (8 * Diameter102.H (Diameter102.Graph.model (d + l) d a j l) ⟨a, ⋯⟩))
+  (hc : 8 * Diameter102.N (Diameter102.Graph.model (d + l) d a j l) = Diameter102.core ↑d ↑l ↑j ↑a) :
+  8 * ↑(Diameter102.Graph.count (Diameter102.Graph.model n d a j l)) ≤ Diameter102.optimum (↑d) (n - d) ∧
+    (8 * ↑(Diameter102.Graph.count (Diameter102.Graph.model n d a j l)) = Diameter102.optimum (↑d) (n - d) ↔
+      Diameter102.Wins (↑d) (n - d) l (↑j) (↑a) (8 * Diameter102.H (Diameter102.Graph.model (d + l) d a j l) ⟨a, ⋯⟩))
+'Diameter102.Graph.compare_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.Pieces (d a j l : ℕ) : Type
+Diameter102.Graph.lab {d a j l : ℕ} (ha : a + j ≤ d) (hl : 2 ≤ l) : Diameter102.Graph.Pieces d a j l → Fin (d + l)
+Diameter102.Graph.lab_inj {d a j l : ℕ} (ha : a + j ≤ d) (hl : 2 ≤ l) : Function.Injective (Diameter102.Graph.lab ha hl)
+'Diameter102.Graph.lab_inj' depends on axioms: [propext, Quot.sound]
+Diameter102.Graph.lab_onto {d a j l : ℕ} (ha : a + j ≤ d) (hl : 2 ≤ l) :
+  Function.Surjective (Diameter102.Graph.lab ha hl)
+'Diameter102.Graph.lab_onto' depends on axioms: [propext, Quot.sound]
+Diameter102.Graph.piecesGraph {j l : ℕ} (d a : ℕ) (b : Fin (j + l)) :
+  SimpleGraph ((Fin (j + l) ⊕ Fin a) ⊕ Fin (d - (a + j)))
+Diameter102.Graph.labelIso {d a j l : ℕ} (ha : a + j ≤ d) (hl : 2 ≤ l) (hg : 3 ≤ j + l) :
+  Diameter102.Graph.piecesGraph d a ⟨j, ⋯⟩ ≃g Diameter102.Graph.model (d + l) d a j l
+Diameter102.Cycle.kernel {g : ℕ} (x : Fin g) (L R : ℕ) : SimpleGraph ((Fin g ⊕ Fin L) ⊕ Fin R)
+Diameter102.Cycle.kernel_sets {g : ℕ} (x : Fin g) (L R : ℕ) :
+  Diameter102.Cycle.connSets (Diameter102.Cycle.kernel x L R) = Diameter102.Cycle.family x L R
+'Diameter102.Cycle.kernel_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.kernel_count (j l L R : ℕ) (hl : 0 < l) :
+  8 * ↑(Diameter102.Graph.count (Diameter102.Cycle.kernel ⟨j, ⋯⟩ L R)) = Diameter102.core (↑L + ↑j + ↑R) ↑l ↑j ↑L
+'Diameter102.Cycle.kernel_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.kernel_hub {g : ℕ} (x : Fin g) (L R : ℕ) :
+  8 *
+      ↑{t |
+            t ∈ Diameter102.Cycle.connSets (Diameter102.Cycle.kernel x L R) ∧
+              Sum.inl (Sum.inl (Diameter102.Cycle.first x)) ∈ t}.ncard =
+    Diameter102.hub (↑L + ↑↑x + ↑R) (↑g - ↑↑x) ↑↑x ↑L
+'Diameter102.Cycle.kernel_hub' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.OneCycle.map {V W : Type} {G : SimpleGraph V} {F : SimpleGraph W} (hG : Diameter102.Graph.OneCycle G)
+  (e : G ≃g F) : Diameter102.Graph.OneCycle F
+'Diameter102.Graph.OneCycle.map' depends on axioms: [propext, Quot.sound]
+Diameter102.Graph.oneCycle_iso {V W : Type} {G : SimpleGraph V} {F : SimpleGraph W} (e : G ≃g F) :
+  Diameter102.Graph.OneCycle G ↔ Diameter102.Graph.OneCycle F
+'Diameter102.Graph.oneCycle_iso' depends on axioms: [propext, Quot.sound]
+Diameter102.Graph.diam_iso {V W : Type} {G : SimpleGraph V} {F : SimpleGraph W} (e : G ≃g F) : G.diam = F.diam
+'Diameter102.Graph.diam_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.eligible_iso {V W : Type} {G : SimpleGraph V} {F : SimpleGraph W} (e : G ≃g F) (d : ℕ) :
+  Diameter102.Graph.Eligible G d ↔ Diameter102.Graph.Eligible F d
+'Diameter102.Graph.eligible_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.extremal_iso {V W : Type} {G : SimpleGraph V} {F : SimpleGraph W} [Finite V] [Finite W] (e : G ≃g F)
+  (d : ℕ) (t : ℤ) :
+  Diameter102.Graph.Eligible G d ∧ 8 * ↑(Diameter102.Graph.count G) = t ↔
+    Diameter102.Graph.Eligible F d ∧ 8 * ↑(Diameter102.Graph.count F) = t
+'Diameter102.Graph.extremal_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.model_path {n d a j l : ℕ} {x y : Fin n} (hxy : ↑x ≤ ↑y) (hy : ↑y ≤ d) :
+  (Diameter102.Graph.model n d a j l).Reachable x y ∧ (Diameter102.Graph.model n d a j l).dist x y ≤ ↑y - ↑x
+'Diameter102.Graph.model_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.model_near_path {n d a q : ℕ} (hn : d + q ≤ n) (hq : 2 ≤ q) (hq' : q ≤ 3) (ha : 0 < a)
+  (hb : a + q < d) (x : Fin n) :
+  have G := Diameter102.Graph.model n d a q q;
+  ∃ p, ↑p ≤ d ∧ G.Reachable x p ∧ G.dist x p ≤ ↑p ∧ G.dist x p + ↑p ≤ d
+'Diameter102.Graph.model_near_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.model_reachable_dist {n d a q : ℕ} (hn : d + q ≤ n) (hq : 2 ≤ q) (hq' : q ≤ 3) (ha : 0 < a)
+  (hb : a + q < d) (x y : Fin n) :
+  (Diameter102.Graph.model n d a q q).Reachable x y ∧ (Diameter102.Graph.model n d a q q).dist x y ≤ d
+'Diameter102.Graph.model_reachable_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.model_connected {n d a q : ℕ} (hn : d + q ≤ n) (hq : 2 ≤ q) (hq' : q ≤ 3) (ha : 0 < a)
+  (hb : a + q < d) : (Diameter102.Graph.model n d a q q).Connected
+'Diameter102.Graph.model_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.modelLevel {n : ℕ} (d a q : ℕ) (x : Fin n) : ℕ
+Diameter102.Graph.modelLevel_edge {n d a q : ℕ} (hq : 2 ≤ q) (ha : a + q ≤ d) {x y : Fin n}
+  (e : (Diameter102.Graph.model n d a q q).Adj x y) :
+  Diameter102.Graph.modelLevel d a q y ≤ Diameter102.Graph.modelLevel d a q x + 1
+'Diameter102.Graph.modelLevel_edge' depends on axioms: [propext, Quot.sound]
+Diameter102.Graph.modelLevel_walk {n d a q : ℕ} (hq : 2 ≤ q) (ha : a + q ≤ d) {x y : Fin n}
+  (p : (Diameter102.Graph.model n d a q q).Walk x y) :
+  Diameter102.Graph.modelLevel d a q y ≤ Diameter102.Graph.modelLevel d a q x + p.length
+'Diameter102.Graph.modelLevel_walk' depends on axioms: [propext, Quot.sound]
+Diameter102.Graph.model_path_dist {n d a q : ℕ} (hq : 2 ≤ q) (ha : a + q ≤ d) {x y : Fin n} (hxy : ↑x ≤ ↑y)
+  (hy : ↑y ≤ d) : (Diameter102.Graph.model n d a q q).dist x y = ↑y - ↑x
+'Diameter102.Graph.model_path_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.model_diam {n d a q : ℕ} (hn : d + q ≤ n) (hq : 2 ≤ q) (hq' : q ≤ 3) (ha : 0 < a) (hb : a + q < d) :
+  (Diameter102.Graph.model n d a q q).diam = d
+'Diameter102.Graph.model_diam' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.model_connected_diam {n d a q : ℕ} (hn : d + q ≤ n) (hq : 2 ≤ q) (hq' : q ≤ 3) (ha : 0 < a)
+  (hb : a + q < d) : (Diameter102.Graph.model n d a q q).Connected ∧ (Diameter102.Graph.model n d a q q).diam = d
+'Diameter102.Graph.model_connected_diam' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.S_connected_diam {n d : ℕ} (hd : 25 ≤ d) (hn : d + 3 ≤ n) :
+  (Diameter102.Graph.S n d).Connected ∧ (Diameter102.Graph.S n d).diam = d
+'Diameter102.Graph.S_connected_diam' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.T_connected_diam {n d : ℕ} (hd : 25 ≤ d) (hn : d + 3 ≤ n) :
+  (Diameter102.Graph.T n d).Connected ∧ (Diameter102.Graph.T n d).diam = d
+'Diameter102.Graph.T_connected_diam' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.Four_connected_diam {n d : ℕ} (hd : 25 ≤ d) (hn : d + 2 ≤ n) :
+  (Diameter102.Graph.Four n d).Connected ∧ (Diameter102.Graph.Four n d).diam = d
+'Diameter102.Graph.Four_connected_diam' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.level {n : ℕ} (d a : ℕ) (x : Fin n) : ℕ
+Diameter102.Graph.level_edge {d n : ℕ} {x y : Fin n} {a : ℕ} (ha : a + 3 ≤ d)
+  (h : (Diameter102.Graph.model n d a 3 3).Adj x y) : Diameter102.Graph.level d a y ≤ Diameter102.Graph.level d a x + 1
+'Diameter102.Graph.level_edge' depends on axioms: [propext, Quot.sound]
+Diameter102.Graph.path_step {d n : ℕ} (F : Fin n → ℕ)
+  (adj : ∀ (x y : Fin n), (Diameter102.Graph.S n d).Adj x y → F y ≤ F x + 1) (x y : Fin n) (hxy : ↑x ≤ ↑y)
+  (hy : ↑y ≤ d) : F y + ↑x ≤ F x + ↑y ∧ F x + ↑x ≤ F y + ↑y
+'Diameter102.Graph.path_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.from_hub {d n : ℕ} (hd : 25 ≤ d) (hn : n = d + 5) (F : Fin n → ℕ)
+  (adj : ∀ (x y : Fin n), (Diameter102.Graph.S n d).Adj x y → F y ≤ F x + 1) (a : Fin n) (ha : ↑a = (d - 1) / 2)
+  (y : Fin n) : F y ≤ F a + (d - ↑a)
+'Diameter102.Graph.from_hub' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.neighbor_cases {d n : ℕ} (hd : 25 ≤ d) {x y : Fin n} (hne : ↑x ≠ (d - 3) / 2)
+  (h : (Diameter102.Graph.T n d).Adj x y) :
+  ↑y = ↑x - 1 ∨ ↑y = ↑x + 1 ∨ ↑y = if ↑x ≤ d then d + 2 else if ↑x = d + 2 then (d - 3) / 2 + 3 else (d - 3) / 2
+'Diameter102.Graph.neighbor_cases' depends on axioms: [propext, Quot.sound]
+Diameter102.Graph.hub_fixed {d n : ℕ} (hd : 25 ≤ d) (hn : n = d + 5)
+  (f : Diameter102.Graph.S n d ≃g Diameter102.Graph.T n d) (a : Fin n) (ha : ↑a = (d - 1) / 2) : ↑(f a) = (d - 3) / 2
+'Diameter102.Graph.hub_fixed' depends on axioms: [propext, Quot.sound]
+Diameter102.Graph.tie_distinct {d n : ℕ} (hd : 25 ≤ d) (hn : n = d + 5) (ho : d % 2 = 1) :
+  ¬Nonempty (Diameter102.Graph.S n d ≃g Diameter102.Graph.T n d)
+'Diameter102.Graph.tie_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.S_ok {n d : ℕ} (hd : 25 ≤ d) (hn : d + 3 ≤ n) : Diameter102.Graph.Eligible (Diameter102.Graph.S n d) d
+'Diameter102.Graph.S_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.T_ok {n d : ℕ} (hd : 25 ≤ d) (hn : d + 3 ≤ n) : Diameter102.Graph.Eligible (Diameter102.Graph.T n d) d
+'Diameter102.Graph.T_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.Four_ok {n d : ℕ} (hd : 25 ≤ d) (hn : d + 2 ≤ n) :
+  Diameter102.Graph.Eligible (Diameter102.Graph.Four n d) d
+'Diameter102.Graph.Four_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.listed_ok {n d : ℕ} (hd : 25 ≤ d) {G : SimpleGraph (Fin n)} (h : Diameter102.Graph.Listed d G) :
+  Diameter102.Graph.Eligible G d
+'Diameter102.Graph.listed_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.listed_exists {n d : ℕ} (hn : d + 2 ≤ n) : ∃ G, Diameter102.Graph.Listed d G
+'Diameter102.Graph.listed_exists' depends on axioms: [propext, Quot.sound]
+Diameter102.Graph.H_conn {V : Type} (G : SimpleGraph V) (r : V) :
+  Diameter102.H G r = ↑{s | s ∈ Diameter102.Cycle.connSets G ∧ r ∈ s}.ncard
+'Diameter102.Graph.H_conn' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.model_core {d a j l : ℕ} (ha : a + j ≤ d) (hl : 2 ≤ l) (hg : 3 ≤ j + l) :
+  8 * Diameter102.N (Diameter102.Graph.model (d + l) d a j l) = Diameter102.core ↑d ↑l ↑j ↑a
+'Diameter102.Graph.model_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.model_hub {d a j l : ℕ} (ha : a + j ≤ d) (hl : 2 ≤ l) (hg : 3 ≤ j + l) :
+  8 * Diameter102.H (Diameter102.Graph.model (d + l) d a j l) ⟨a, ⋯⟩ = Diameter102.hub ↑d ↑l ↑j ↑a
+'Diameter102.Graph.model_hub' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.model_score {d a j l n : ℕ} (hn : d + l ≤ n) (ha : a + j ≤ d) (hl : 2 ≤ l) (hg : 3 ≤ j + l) :
+  8 * ↑(Diameter102.Graph.count (Diameter102.Graph.model n d a j l)) =
+    Diameter102.value (Diameter102.core ↑d ↑l ↑j ↑a) (Diameter102.hub ↑d ↑l ↑j ↑a) (n - d - l)
+'Diameter102.Graph.model_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.listed_score {n d : ℕ} (hd : 25 ≤ d) {G : SimpleGraph (Fin n)} (h : Diameter102.Graph.Listed d G) :
+  8 * ↑(Diameter102.Graph.count G) = Diameter102.optimum (↑d) (n - d)
+'Diameter102.Graph.listed_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.graph_attained {n d : ℕ} (hd : 25 ≤ d) (hn : d + 2 ≤ n) :
+  ∃ G, Diameter102.Graph.Eligible G d ∧ 8 * ↑(Diameter102.Graph.count G) = Diameter102.optimum (↑d) (n - d)
+'Diameter102.Graph.graph_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.MaximalAt (d : ℕ) {n : ℕ} (G : SimpleGraph (Fin n)) : Prop
+Diameter102.Graph.maximize {n d : ℕ} (hd : 25 ≤ d) (hn : d + 2 ≤ n) : ∃ G, Diameter102.Graph.MaximalAt d G
+'Diameter102.Graph.maximize' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.full_of_max
+  (h :
+    ∀ (d n : ℕ),
+      25 ≤ d →
+        d + 2 ≤ n → ∀ (G : SimpleGraph (Fin n)), Diameter102.Graph.MaximalAt d G → Diameter102.Graph.Listed d G) :
+  Diameter102.Graph.Full
+'Diameter102.Graph.full_of_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.Spine {V : Type} (G : SimpleGraph V) (d : ℕ) : Type
+Diameter102.Graph.spine_exists {V : Type} {G : SimpleGraph V} {d : ℕ} (h : Diameter102.Graph.Eligible G d) :
+  Nonempty (Diameter102.Graph.Spine G d)
+'Diameter102.Graph.spine_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.Spine.flip {V : Type} {G : SimpleGraph V} {d : ℕ} (P : Diameter102.Graph.Spine G d) :
+  Diameter102.Graph.Spine G d
+Diameter102.Graph.Spine.chord {V : Type} {G : SimpleGraph V} {d : ℕ} (P : Diameter102.Graph.Spine G d)
+  (i j : Fin (d + 1)) (h : G.Adj (P.f i) (P.f j)) : ↑i + 1 = ↑j ∨ ↑j + 1 = ↑i
+'Diameter102.Graph.Spine.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.Spine.reach {V : Type} {G : SimpleGraph V} {d : ℕ} (P : Diameter102.Graph.Spine G d) {x : V}
+  (hx : x ∉ Set.range P.f) (u : V) (i j : Fin (d + 1)) : (G.deleteEdges {s(u, x)}).Reachable (P.f i) (P.f j)
+'Diameter102.Graph.Spine.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.NoBranch {V : Type} (G : SimpleGraph V) (d : ℕ) : Prop
+Diameter102.Graph.leaves_out {V : Type} {G : SimpleGraph V} (hc : G.Connected) {s : Set V} (hs : s.Nonempty)
+  (hb : ∀ x ∈ s, ∀ y ∉ s, G.Adj x y → (G.neighborSet y).Subsingleton) (y : V) : y ∉ s → (G.neighborSet y).Subsingleton
+'Diameter102.Graph.leaves_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.Spine.exits {V : Type} {G : SimpleGraph V} {d : ℕ} (P : Diameter102.Graph.Spine G d)
+  (hc : G.Connected) (hu : Diameter102.Graph.OneCycle G) (hb : Diameter102.Graph.NoBranch G d) :
+  ∃ i, ∃ x ∉ Set.range P.f, G.Adj (P.f i) x ∧ ¬G.IsBridge s(P.f i, x)
+'Diameter102.Graph.Spine.exits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.Detour {V : Type} {G : SimpleGraph V} {d : ℕ} (P : Diameter102.Graph.Spine G d) (a b : Fin (d + 1))
+  (l : ℕ) : Type
+Diameter102.Graph.make_detour {V : Type} {G : SimpleGraph V} {d : ℕ} (P : Diameter102.Graph.Spine G d)
+  (a b : Fin (d + 1)) (x : V) (hx : x ∉ Set.range P.f) (he : G.Adj (P.f a) x) (F : SimpleGraph V) (hf : F ≤ G)
+  (hne : ¬F.Adj x (P.f a)) (hc : F.Connected) (hmin : ∀ (i : Fin (d + 1)), F.dist x (P.f b) ≤ F.dist x (P.f i)) :
+  ∃ l, Nonempty (Diameter102.Graph.Detour P a b l)
+'Diameter102.Graph.make_detour' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.detour_exists {V : Type} {G : SimpleGraph V} {d : ℕ} (h : Diameter102.Graph.Eligible G d)
+  (hb : Diameter102.Graph.NoBranch G d) : ∃ P a b l, ↑a ≤ ↑b ∧ Nonempty (Diameter102.Graph.Detour P a b l)
+'Diameter102.Graph.detour_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.Detour.label {V : Type} {G : SimpleGraph V} {d l : ℕ} {P : Diameter102.Graph.Spine G d}
+  {a b : Fin (d + 1)} (D : Diameter102.Graph.Detour P a b l) (i : Fin (d + l)) : V
+Diameter102.Graph.Detour.label_inj {V : Type} {G : SimpleGraph V} {d l : ℕ} {P : Diameter102.Graph.Spine G d}
+  {a b : Fin (d + 1)} (D : Diameter102.Graph.Detour P a b l) : Function.Injective D.label
+'Diameter102.Graph.Detour.label_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.Detour.label_path {V : Type} {G : SimpleGraph V} {d l : ℕ} {P : Diameter102.Graph.Spine G d}
+  {a b : Fin (d + 1)} (D : Diameter102.Graph.Detour P a b l) (i : Fin (d + 1)) : D.label ⟨↑i, ⋯⟩ = P.f i
+'Diameter102.Graph.Detour.label_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.Detour.label_adj {V : Type} {G : SimpleGraph V} {d l : ℕ} {P : Diameter102.Graph.Spine G d}
+  {a b : Fin (d + 1)} (D : Diameter102.Graph.Detour P a b l) (hab : ↑a ≤ ↑b) {i j : Fin (d + l)}
+  (h :
+    ↑i + 1 = ↑j ∧ ↑j ≤ d ∨
+      ↑i = ↑a ∧ ↑j = d + 1 ∨
+        d < ↑i ∧ ↑i + 1 = ↑j ∧ ↑j < d + l ∨ ↑i + 1 = d + l ∧ ↑j = ↑a + (↑b - ↑a) ∨ ↑i = ↑a ∧ d + l ≤ ↑j) :
+  G.Adj (D.label i) (D.label j)
+'Diameter102.Graph.Detour.label_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.Detour.map {V : Type} {G : SimpleGraph V} {d l : ℕ} {P : Diameter102.Graph.Spine G d}
+  {a b : Fin (d + 1)} (D : Diameter102.Graph.Detour P a b l) (hab : ↑a ≤ ↑b) :
+  Diameter102.Graph.model (d + l) d (↑a) (↑b - ↑a) l →g G
+Diameter102.Graph.Detour.valid {V : Type} {G : SimpleGraph V} {d l : ℕ} {P : Diameter102.Graph.Spine G d}
+  {a b : Fin (d + 1)} (D : Diameter102.Graph.Detour P a b l) (hab : ↑a ≤ ↑b) :
+  2 ≤ l ∧ ↑b - ↑a ≤ l ∧ 3 ≤ ↑b - ↑a + l ∧ ↑a + (↑b - ↑a) ≤ d
+'Diameter102.Graph.Detour.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.reflectLabel {l : ℕ} (d : ℕ) (hl : 2 ≤ l) (x : Fin (d + l)) : Fin (d + l)
+Diameter102.Graph.reflectLabel_involutive {l : ℕ} (d : ℕ) (hl : 2 ≤ l) :
+  Function.Involutive (Diameter102.Graph.reflectLabel d hl)
+'Diameter102.Graph.reflectLabel_involutive' depends on axioms: [propext, Quot.sound]
+Diameter102.Graph.modelReflectIso {d a j l : ℕ} (ha : a + j ≤ d) (hl : 2 ≤ l) :
+  Diameter102.Graph.model (d + l) d a j l ≃g Diameter102.Graph.model (d + l) d (d - j - a) j l
+Diameter102.Graph.modelReflectIso_apply {d a j l : ℕ} (ha : a + j ≤ d) (hl : 2 ≤ l) (x : Fin (d + l)) :
+  (Diameter102.Graph.modelReflectIso ha hl) x = Diameter102.Graph.reflectLabel d hl x
+'Diameter102.Graph.modelReflectIso_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.modelReflectIso_left {d a j l : ℕ} (ha : a + j ≤ d) (hl : 2 ≤ l) :
+  (Diameter102.Graph.modelReflectIso ha hl) ⟨a, ⋯⟩ = ⟨d - j - a + j, ⋯⟩
+'Diameter102.Graph.modelReflectIso_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.modelReflectIso_right {d a j l : ℕ} (ha : a + j ≤ d) (hl : 2 ≤ l) :
+  (Diameter102.Graph.modelReflectIso ha hl) ⟨a + j, ⋯⟩ = ⟨d - j - a, ⋯⟩
+'Diameter102.Graph.modelReflectIso_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.hangIsoOfRoot.{u_1, u_2} {k : ℕ} {V : Type u_1} {W : Type u_2} {G : SimpleGraph V} {F : SimpleGraph W}
+  {x : V} {y : W} {m : ℕ} (e : G ≃g F) (hr : e x = y) (hk : k = m) : Diameter102.hang G x k ≃g Diameter102.hang F y m
+Diameter102.Graph.reflectHangIso {d a j l : ℕ} (ha : a + j ≤ d) (hl : 2 ≤ l) (k : ℕ) :
+  Diameter102.hang (Diameter102.Graph.model (d + l) d a j l) ⟨a + j, ⋯⟩ k ≃g
+    Diameter102.hang (Diameter102.Graph.model (d + l) d (d - j - a) j l) ⟨d - j - a, ⋯⟩ k
+Diameter102.Graph.rightHangModelIso {d a j l n k : ℕ} (ha : a + j ≤ d) (hl : 2 ≤ l) (hn : d + l + k = n) :
+  Diameter102.hang (Diameter102.Graph.model (d + l) d a j l) ⟨a + j, ⋯⟩ k ≃g Diameter102.Graph.model n d (d - j - a) j l
+Diameter102.Graph.H_reflect_right {d a j l : ℕ} (ha : a + j ≤ d) (hl : 2 ≤ l) :
+  Diameter102.H (Diameter102.Graph.model (d + l) d a j l) ⟨a + j, ⋯⟩ =
+    Diameter102.H (Diameter102.Graph.model (d + l) d (d - j - a) j l) ⟨d - j - a, ⋯⟩
+'Diameter102.Graph.H_reflect_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.rightHangModelIso_root {d a j l n k : ℕ} (ha : a + j ≤ d) (hl : 2 ≤ l) (hn : d + l + k = n) :
+  (Diameter102.Graph.rightHangModelIso ha hl hn) (Sum.inl ⟨a + j, ⋯⟩) = ⟨d - j - a, ⋯⟩
+'Diameter102.Graph.rightHangModelIso_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Both.{u_1} {V : Type u_1} (G : SimpleGraph V) (x y : V) : Type u_1
+Diameter102.Only.{u_1} {V : Type u_1} (G : SimpleGraph V) (x y : V) : Type u_1
+Diameter102.bothN.{u_1} {V : Type u_1} (G : SimpleGraph V) (x y : V) : ℤ
+Diameter102.onlyN.{u_1} {V : Type u_1} (G : SimpleGraph V) (x y : V) : ℤ
+Diameter102.swapBoth.{u_1} {V : Type u_1} (G : SimpleGraph V) (x y : V) :
+  Diameter102.Both G x y ≃ Diameter102.Both G y x
+Diameter102.bothEquiv.{u_1} {V : Type u_1} (G : SimpleGraph V) (x y : V) (a : ℕ) :
+  Diameter102.Both (Diameter102.hang G x a) (Sum.inl x) (Sum.inl y) ≃ Diameter102.Both G x y × Set (Fin a)
+Diameter102.onlyEquiv.{u_1} {V : Type u_1} (G : SimpleGraph V) (x y : V) (a : ℕ) :
+  Diameter102.Only G y x ≃ Diameter102.Only (Diameter102.hang G x a) (Sum.inl y) (Sum.inl x)
+Diameter102.bothN_comm.{u_1} {V : Type u_1} (G : SimpleGraph V) (x y : V) :
+  Diameter102.bothN G x y = Diameter102.bothN G y x
+'Diameter102.bothN_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.bothN_hang.{u_1} {V : Type u_1} (G : SimpleGraph V) (x y : V) (a : ℕ) :
+  Diameter102.bothN (Diameter102.hang G x a) (Sum.inl x) (Sum.inl y) = 2 ^ a * Diameter102.bothN G x y
+'Diameter102.bothN_hang' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.onlyN_hang.{u_1} {V : Type u_1} (G : SimpleGraph V) (x y : V) (a : ℕ) :
+  Diameter102.onlyN (Diameter102.hang G x a) (Sum.inl y) (Sum.inl x) = Diameter102.onlyN G y x
+'Diameter102.onlyN_hang' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.onlyN_pos.{u_1} {V : Type u_1} (G : SimpleGraph V) (x y : V) [Finite V] (hne : x ≠ y) :
+  0 < Diameter102.onlyN G x y
+'Diameter102.onlyN_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.H_split.{u_1} {V : Type u_1} (G : SimpleGraph V) (x y : V) [Finite V] :
+  Diameter102.H G x = Diameter102.bothN G x y + Diameter102.onlyN G x y
+'Diameter102.H_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.H_hang_other.{u_1} {V : Type u_1} (G : SimpleGraph V) (x y : V) (a : ℕ) [Finite V] :
+  Diameter102.H (Diameter102.hang G x a) (Sum.inl y) = 2 ^ a * Diameter102.bothN G x y + Diameter102.onlyN G y x
+'Diameter102.H_hang_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.N_two_hang.{u_1} {V : Type u_1} (G : SimpleGraph V) (x y : V) (a b : ℕ) [Finite V] :
+  Diameter102.N (Diameter102.hang (Diameter102.hang G x a) (Sum.inl y) b) =
+    Diameter102.N G + (2 ^ (a + b) - 1) * Diameter102.bothN G x y - Diameter102.onlyN G x y - Diameter102.onlyN G y x +
+        ↑(a + b) +
+      (Diameter102.onlyN G x y * 2 ^ a + Diameter102.onlyN G y x * 2 ^ b)
+'Diameter102.N_two_hang' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.move_hang.{u_1} {V : Type u_1} (G : SimpleGraph V) (x y : V) (a b : ℕ) [Finite V] (hne : x ≠ y) (ha : 0 < a)
+  (hb : 0 < b) :
+  Diameter102.N (Diameter102.hang (Diameter102.hang G x a) (Sum.inl y) b) <
+      Diameter102.N (Diameter102.hang G y (a + b)) ∨
+    Diameter102.N (Diameter102.hang (Diameter102.hang G x a) (Sum.inl y) b) <
+      Diameter102.N (Diameter102.hang G x (a + b))
+'Diameter102.move_hang' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.move_hang_to.{u_1} {V : Type u_1} (G : SimpleGraph V) (x y : V) (a b : ℕ) [Finite V] (hne : x ≠ y)
+  (ha : 0 < a) (hb : 0 < b) (h : Diameter102.H G x ≤ Diameter102.H G y) :
+  Diameter102.N (Diameter102.hang (Diameter102.hang G x a) (Sum.inl y) b) < Diameter102.N (Diameter102.hang G y (a + b))
+'Diameter102.move_hang_to' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.N_hang_same.{u_1} {V : Type u_1} (G : SimpleGraph V) (x : V) (a b : ℕ) [Finite V] :
+  Diameter102.N (Diameter102.hang (Diameter102.hang G x a) (Sum.inl x) b) = Diameter102.N (Diameter102.hang G x (a + b))
+'Diameter102.N_hang_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.avoidDeleteEquiv.{u_1} {V : Type u_1} (G : SimpleGraph V) (x : V) :
+  Diameter102.CSets (SimpleGraph.induce {x}ᶜ G) ≃ Diameter102.Avoid G x
+Diameter102.H_eq_delete.{u_1} {V : Type u_1} (G : SimpleGraph V) (x : V) [Finite V] :
+  Diameter102.H G x = Diameter102.N G - Diameter102.N (SimpleGraph.induce {x}ᶜ G)
+'Diameter102.H_eq_delete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.N_eq_count {V : Type} [Finite V] (G : SimpleGraph V) : Diameter102.N G = ↑(Diameter102.Graph.count G)
+'Diameter102.Graph.N_eq_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.H_eq_count {V : Type} [Finite V] (G : SimpleGraph V) (x : V) :
+  Diameter102.H G x = ↑(Diameter102.Graph.count G) - ↑(Diameter102.Graph.count (SimpleGraph.induce {x}ᶜ G))
+'Diameter102.Graph.H_eq_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.count_hang {V : Type} [Finite V] (G : SimpleGraph V) (x : V) (a : ℕ) :
+  ↑(Diameter102.Graph.count (Diameter102.hang G x a)) =
+    ↑(Diameter102.Graph.count (SimpleGraph.induce {x}ᶜ G)) +
+        2 ^ a * (↑(Diameter102.Graph.count G) - ↑(Diameter102.Graph.count (SimpleGraph.induce {x}ᶜ G))) +
+      ↑a
+'Diameter102.Graph.count_hang' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.move_count {V : Type} [Finite V] (G : SimpleGraph V) (x y : V) (a b : ℕ) (hne : x ≠ y) (ha : 0 < a)
+  (hb : 0 < b) :
+  Diameter102.Graph.count (Diameter102.hang (Diameter102.hang G x a) (Sum.inl y) b) <
+      Diameter102.Graph.count (Diameter102.hang G y (a + b)) ∨
+    Diameter102.Graph.count (Diameter102.hang (Diameter102.hang G x a) (Sum.inl y) b) <
+      Diameter102.Graph.count (Diameter102.hang G x (a + b))
+'Diameter102.Graph.move_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.coreHom {V : Type} (G : SimpleGraph V) (r : V) (k : ℕ) : G →g Diameter102.hang G r k
+Diameter102.Graph.oneCycle_hang {V : Type} (G : SimpleGraph V) (r : V) (k : ℕ) (h : Diameter102.Graph.OneCycle G) :
+  Diameter102.Graph.OneCycle (Diameter102.hang G r k)
+'Diameter102.Graph.oneCycle_hang' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.connected_hang {V : Type} (G : SimpleGraph V) (r : V) (k : ℕ) (h : G.Connected) :
+  (Diameter102.hang G r k).Connected
+'Diameter102.Graph.connected_hang' depends on axioms: [propext]
+Diameter102.Graph.dist_hang_core {V : Type} (G : SimpleGraph V) (r : V) (k : ℕ) (h : G.Connected) (x y : V) :
+  (Diameter102.hang G r k).dist (Sum.inl x) (Sum.inl y) = G.dist x y
+'Diameter102.Graph.dist_hang_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.dist_hang_leaf {V : Type} (G : SimpleGraph V) (r : V) (k : ℕ) (h : G.Connected) (i : Fin k) (x : V) :
+  (Diameter102.hang G r k).dist (Sum.inr i) (Sum.inl x) = G.dist r x + 1
+'Diameter102.Graph.dist_hang_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.connected_hang_iff {V : Type} (G : SimpleGraph V) (r : V) (k : ℕ) :
+  (Diameter102.hang G r k).Connected ↔ G.Connected
+'Diameter102.Graph.connected_hang_iff' depends on axioms: [propext, Quot.sound]
+Diameter102.Graph.oneCycle_hang_iff {V : Type} (G : SimpleGraph V) (r : V) (k : ℕ) :
+  Diameter102.Graph.OneCycle (Diameter102.hang G r k) ↔ Diameter102.Graph.OneCycle G
+'Diameter102.Graph.oneCycle_hang_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.diam_le_hang {V : Type} (G : SimpleGraph V) (r : V) (k : ℕ) [Finite V] (h : G.Connected) :
+  G.diam ≤ (Diameter102.hang G r k).diam
+'Diameter102.Graph.diam_le_hang' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.root_bound_hang {V : Type} (G : SimpleGraph V) (r : V) (k : ℕ) [Finite V] (h : G.Connected)
+  (hk : 0 < k) (x : V) : G.dist r x + 1 ≤ (Diameter102.hang G r k).diam
+'Diameter102.Graph.root_bound_hang' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.diam_hang_le {V : Type} (G : SimpleGraph V) (r : V) (k : ℕ) [Finite V] (h : G.Connected) {d : ℕ}
+  (hd : 2 ≤ d) (hD : G.diam ≤ d) (hr : ∀ (x : V), G.dist r x + 1 ≤ d) : (Diameter102.hang G r k).diam ≤ d
+'Diameter102.Graph.diam_hang_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.eligible_hang {V : Type} (G : SimpleGraph V) (r : V) (k : ℕ) [Finite V] {d : ℕ}
+  (h : Diameter102.Graph.Eligible G d) (hd : 2 ≤ d) (hr : ∀ (x : V), G.dist r x + 1 ≤ d) :
+  Diameter102.Graph.Eligible (Diameter102.hang G r k) d
+'Diameter102.Graph.eligible_hang' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.consolidate_bounds {V : Type} (G : SimpleGraph V) [Finite V] (x y : V) (a b : ℕ) {d : ℕ} (ha : 0 < a)
+  (hb : 0 < b) (h : Diameter102.Graph.Eligible (Diameter102.hang (Diameter102.hang G x a) (Sum.inl y) b) d) :
+  G.Connected ∧
+    Diameter102.Graph.OneCycle G ∧ G.diam ≤ d ∧ (∀ (z : V), G.dist x z + 1 ≤ d) ∧ ∀ (z : V), G.dist y z + 1 ≤ d
+'Diameter102.Graph.consolidate_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.consolidate_order {V : Type} [Finite V] (a b : ℕ) :
+  Nat.card ((V ⊕ Fin a) ⊕ Fin b) = Nat.card (V ⊕ Fin (a + b))
+'Diameter102.Graph.consolidate_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.consolidate_le {V : Type} (G : SimpleGraph V) [Finite V] (x y : V) (a b : ℕ) {d : ℕ} (hd : 2 ≤ d)
+  (ha : 0 < a) (hb : 0 < b) (h : Diameter102.Graph.Eligible (Diameter102.hang (Diameter102.hang G x a) (Sum.inl y) b) d)
+  (z : V) :
+  z = x ∨ z = y →
+    (Diameter102.hang G z (a + b)).Connected ∧
+      Diameter102.Graph.OneCycle (Diameter102.hang G z (a + b)) ∧ (Diameter102.hang G z (a + b)).diam ≤ d
+'Diameter102.Graph.consolidate_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.move_eligible {V : Type} (G : SimpleGraph V) [Finite V] (x y : V) (a b : ℕ) {d : ℕ} (hd : 2 ≤ d)
+  (ha : 0 < a) (hb : 0 < b) (hne : x ≠ y)
+  (h : Diameter102.Graph.Eligible (Diameter102.hang (Diameter102.hang G x a) (Sum.inl y) b) d) (hD : d ≤ G.diam) :
+  ∃ z,
+    (z = x ∨ z = y) ∧
+      Diameter102.Graph.Eligible (Diameter102.hang G z (a + b)) d ∧
+        Diameter102.Graph.count (Diameter102.hang (Diameter102.hang G x a) (Sum.inl y) b) <
+          Diameter102.Graph.count (Diameter102.hang G z (a + b))
+'Diameter102.Graph.move_eligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.move_eligible_pair {V : Type} (G : SimpleGraph V) [Finite V] (x y : V) (a b : ℕ) {d : ℕ} (hd : 2 ≤ d)
+  (ha : 0 < a) (hb : 0 < b) (hne : x ≠ y)
+  (h : Diameter102.Graph.Eligible (Diameter102.hang (Diameter102.hang G x a) (Sum.inl y) b) d) (u v : V)
+  (hpair :
+    (Diameter102.hang (Diameter102.hang G x a) (Sum.inl y) b).dist (Sum.inl (Sum.inl u)) (Sum.inl (Sum.inl v)) = d) :
+  ∃ z,
+    (z = x ∨ z = y) ∧
+      Diameter102.Graph.Eligible (Diameter102.hang G z (a + b)) d ∧
+        Diameter102.Graph.count (Diameter102.hang (Diameter102.hang G x a) (Sum.inl y) b) <
+          Diameter102.Graph.count (Diameter102.hang G z (a + b))
+'Diameter102.Graph.move_eligible_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.eligible_hang_zero_iff {V : Type} (G : SimpleGraph V) (r : V) [Finite V] {d : ℕ} :
+  Diameter102.Graph.Eligible (Diameter102.hang G r 0) d ↔ Diameter102.Graph.Eligible G d
+'Diameter102.Graph.eligible_hang_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.Realized {n : ℕ} (G : SimpleGraph (Fin n)) (d a j l : ℕ) (r : Fin (d + l)) : Prop
+Diameter102.Graph.Shape {n : ℕ} (G : SimpleGraph (Fin n)) (d : ℕ) : Prop
+Diameter102.Graph.at_least {d n : ℕ} {G : SimpleGraph (Fin n)} (hd : 25 ≤ d) (hn : d + 2 ≤ n)
+  (h : Diameter102.Graph.MaximalAt d G) : Diameter102.optimum (↑d) (n - d) ≤ 8 * ↑(Diameter102.Graph.count G)
+'Diameter102.Graph.at_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.realized_score {d n l a j : ℕ} {G : SimpleGraph (Fin n)} {r : Fin (d + l)}
+  (h : Diameter102.Graph.Realized G d a j l r) (ha : a + j ≤ d) (hl : 2 ≤ l) (hg : 3 ≤ j + l) :
+  8 * ↑(Diameter102.Graph.count G) =
+    Diameter102.value (Diameter102.core ↑d ↑l ↑j ↑a) (8 * Diameter102.H (Diameter102.Graph.model (d + l) d a j l) r)
+      (n - d - l)
+'Diameter102.Graph.realized_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.h_upper {d l a j : ℕ} {r : Fin (d + l)} (ha : a + j ≤ d) (hl : 2 ≤ l) (hg : 3 ≤ j + l) :
+  8 * Diameter102.H (Diameter102.Graph.model (d + l) d a j l) r ≤ Diameter102.core ↑d ↑l ↑j ↑a
+'Diameter102.Graph.h_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.core_cases {d n l a j : ℕ} {G : SimpleGraph (Fin n)} (hd : 25 ≤ d)
+  (h : Diameter102.Graph.MaximalAt d G) {r : Fin (d + l)} (hr : Diameter102.Graph.Realized G d a j l r) (hl : 2 ≤ l)
+  (hn : d + l ≤ n) (hj : j ≤ l) (hg : 3 ≤ j + l) (ha : a + j ≤ d) : l = 2 ∧ j = 2 ∨ l = 3 ∧ j = 3
+'Diameter102.Graph.core_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.contact_listed {d n a : ℕ} {G : SimpleGraph (Fin n)} (hd : 25 ≤ d)
+  (h : Diameter102.Graph.MaximalAt d G) (ha : a + 3 ≤ d) (hn : d + 3 ≤ n) (e : G ≃g Diameter102.Graph.model n d a 3 3) :
+  Diameter102.Graph.Listed d G
+'Diameter102.Graph.contact_listed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.H_eq {V : Type} (G : SimpleGraph V) (x : V) :
+  Diameter102.H G x = ↑{s | s ∈ Diameter102.Cycle.connSets G ∧ x ∈ s}.ncard
+'Diameter102.Cycle.H_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.bitAt {g : ℕ} (p : Diameter102.Cycle.Gap g) (x : Fin g) : Bool
+Diameter102.Cycle.pick_mem {g : ℕ} (x y : Fin g) (p : Diameter102.Cycle.Gap g) :
+  y ∈ Diameter102.Cycle.pick x p ↔ Diameter102.Cycle.bitAt p y = Diameter102.Cycle.bitAt p x
+'Diameter102.Cycle.pick_mem' depends on axioms: [propext]
+Diameter102.Cycle.marked {g : ℕ} (x y z : Fin g) : ℕ
+Diameter102.Cycle.marked_card {g : ℕ} (x y z : Fin g) :
+  {s | s ∈ Diameter102.Cycle.rooted x ∧ y ∈ s ∧ z ∈ s}.ncard = Diameter102.Cycle.marked x y z
+'Diameter102.Cycle.marked_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.marked_pair {g : ℕ} (x y : Fin g) :
+  (Diameter102.Cycle.rooted y ∩ Diameter102.Cycle.rooted x).ncard = Diameter102.Cycle.marked x y y
+'Diameter102.Cycle.marked_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.extension_pair {V : Type} [Finite V] (C : Set (Set V)) (a b c : V) (n : ℕ) :
+  ({t | t ∈ Diameter102.Cycle.extension C a n ∧ Sum.inl b ∈ t} ∩
+        {t | t ∈ Diameter102.Cycle.extension C a n ∧ Sum.inl c ∈ t}).ncard =
+    ({t | t ∈ C ∧ b ∈ t} ∩ {t | t ∈ C ∧ c ∈ t}).ncard + {t | t ∈ {u | u ∈ C ∧ c ∈ u} ∧ a ∈ t ∧ b ∈ t}.ncard * n
+'Diameter102.Cycle.extension_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.kernel_marked {g : ℕ} (x u : Fin g) (L R : ℕ) :
+  Diameter102.H (Diameter102.Cycle.kernel x L R) (Sum.inl (Sum.inl u)) =
+    ↑(g.choose 2) + 1 + ↑(Diameter102.Cycle.marked u (Diameter102.Cycle.first x) (Diameter102.Cycle.first x)) * ↑L +
+      (↑(Diameter102.Cycle.marked u x x) + ↑(Diameter102.Cycle.marked u (Diameter102.Cycle.first x) x) * ↑L) * ↑R
+'Diameter102.Cycle.kernel_marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.opposite (q : ℕ) (hq : 0 < q) : Fin (q + q)
+Diameter102.Cycle.arcPos {q : ℕ} (u : Fin (q + q)) : ℕ
+Diameter102.Cycle.ExactMarks (q : ℕ) (x u : Fin (q + q)) (z : ℕ) : Prop
+Diameter102.Cycle.exactMarks_two (u : Fin (2 + 2)) :
+  Diameter102.Cycle.ExactMarks 2 (Diameter102.Cycle.opposite 2 ⋯) u (Diameter102.Cycle.arcPos u)
+'Diameter102.Cycle.exactMarks_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.exactMarks_three (u : Fin (3 + 3)) :
+  Diameter102.Cycle.ExactMarks 3 (Diameter102.Cycle.opposite 3 ⋯) u (Diameter102.Cycle.arcPos u)
+'Diameter102.Cycle.exactMarks_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.kernel_arc (q : ℕ) (hq : q = 2 ∨ q = 3) (u : Fin (q + q)) (L R : ℕ) :
+  8 * Diameter102.H (Diameter102.Cycle.kernel (Diameter102.Cycle.opposite q ⋯) L R) (Sum.inl (Sum.inl u)) =
+    Diameter102.arcRoot (↑L + ↑q + ↑R) ↑q ↑L ↑(Diameter102.Cycle.arcPos u)
+'Diameter102.Cycle.kernel_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.arc_flip (q z L R : ℤ) :
+  Diameter102.arcRoot (L + q + R) q L z = Diameter102.arcRoot (L + q + R) q R (q - z)
+'Diameter102.Cycle.arc_flip' depends on axioms: [propext, Quot.sound]
+Diameter102.Cycle.kernel_noncontact (q : ℕ) (hq : q = 2 ∨ q = 3) (u : Fin (q + q)) (hu : ↑u ≠ 0) (hu' : ↑u ≠ q)
+  (L R : ℕ) :
+  ∃ z,
+    0 < z ∧
+      z < ↑q ∧
+        8 * Diameter102.H (Diameter102.Cycle.kernel (Diameter102.Cycle.opposite q ⋯) L R) (Sum.inl (Sum.inl u)) =
+          Diameter102.arcRoot (↑L + ↑q + ↑R) (↑q) (↑(max L R)) z
+'Diameter102.Cycle.kernel_noncontact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.kernel_rootAt_cycle (q : ℕ) (hq : q = 2 ∨ q = 3) (u : Fin (q + q)) (L R : ℕ) :
+  ∃ X,
+    (X = L ∨ X = R) ∧
+      Diameter102.RootAt (↑L + ↑q + ↑R) (↑q) (↑X)
+        (8 * Diameter102.H (Diameter102.Cycle.kernel (Diameter102.Cycle.opposite q ⋯) L R) (Sum.inl (Sum.inl u)))
+'Diameter102.Cycle.kernel_rootAt_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.dropZero {V : Type} (F : SimpleGraph V) (x : V) : Diameter102.hang F x 0 ≃g F
+Diameter102.Graph.zero_listed {d n q a : ℕ} {G : SimpleGraph (Fin n)} (hd : 25 ≤ d)
+  (h : Diameter102.Graph.MaximalAt d G) (hq : q = 2 ∨ q = 3) (ha : a + q ≤ d) (hn : n = d + q) {r : Fin (d + q)}
+  (hr : Diameter102.Graph.Realized G d a q q r) : Diameter102.Graph.Listed d G
+'Diameter102.Graph.zero_listed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.contact_win {d n q a : ℕ} {G : SimpleGraph (Fin n)} (hd : 25 ≤ d)
+  (h : Diameter102.Graph.MaximalAt d G) (hq : q = 2 ∨ q = 3) (ha : a + q ≤ d) (hn : d + q < n)
+  (hr : Diameter102.Graph.Realized G d a q q ⟨a, ⋯⟩) : Diameter102.Graph.Listed d G
+'Diameter102.Graph.contact_win' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.noncontact_loses {d n q a : ℕ} {G : SimpleGraph (Fin n)} (hd : 25 ≤ d)
+  (h : Diameter102.Graph.MaximalAt d G) (hq : q = 2 ∨ q = 3) (ha : a + q ≤ d) (hn : d + q < n) {r : Fin (d + q)}
+  (hr : Diameter102.Graph.Realized G d a q q r) (x : ℤ)
+  (hc : Diameter102.core ↑d ↑q ↑q ↑a = Diameter102.core (↑d) (↑q) (↑q) x)
+  (hu :
+    (∃ z,
+        0 < z ∧
+          z < ↑q ∧
+            0 ≤ ↑d - ↑q - x ∧
+              ↑d - ↑q - x ≤ x ∧
+                8 * Diameter102.H (Diameter102.Graph.model (d + q) d a q q) r = Diameter102.arcRoot (↑d) (↑q) x z) ∨
+      ∃ p,
+        1 ≤ p ∧
+          p < x ∧ 8 * Diameter102.H (Diameter102.Graph.model (d + q) d a q q) r = Diameter102.tailRoot (↑d) (↑q) x p) :
+  False
+'Diameter102.Graph.noncontact_loses' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.kernel_tail_general {g : ℕ} (x : Fin g) (L R : ℕ) (i : Fin L) :
+  8 * Diameter102.H (Diameter102.Cycle.kernel x L R) (Sum.inl (Sum.inr i)) =
+    4 * (↑L - ↑↑i) * (2 * (↑↑i + 1) + Diameter102.A2 (↑g - ↑↑x) ↑↑x + Diameter102.B2 (↑g - ↑↑x) ↑↑x * ↑R)
+'Diameter102.Cycle.kernel_tail_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.kernel_tail (q L R p : ℕ) (hq : 0 < q) (hp : 1 ≤ p) (hpL : p ≤ L) :
+  8 * Diameter102.H (Diameter102.Cycle.kernel ⟨q, ⋯⟩ L R) (Sum.inl (Sum.inr ⟨p - 1, ⋯⟩)) =
+    Diameter102.tailRoot (↑L + ↑q + ↑R) ↑q ↑L ↑p
+'Diameter102.Cycle.kernel_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.tail_end_lower {g : ℕ} (x : Fin g) (L R : ℕ) (hx : ↑x ≤ g - ↑x)
+  (hc : (Diameter102.Cycle.kernel x L R).Connected) (hL : 0 < L) :
+  ∃ v, L + ↑x + R ≤ (Diameter102.Cycle.kernel x L R).dist (Sum.inl (Sum.inr ⟨L - 1, ⋯⟩)) v
+'Diameter102.Cycle.tail_end_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.no_leaf_of_far {V : Type} [Finite V] (G : SimpleGraph V) (x : V) (k d : ℕ) (hk : 0 < k)
+  (hf : G.Connected → ∃ v, d ≤ G.dist x v) : ¬Diameter102.Graph.Eligible (Diameter102.hang G x k) d
+'Diameter102.Cycle.no_leaf_of_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.tail_end_not_eligible {g : ℕ} (x : Fin g) (L R k : ℕ) (hx : ↑x ≤ g - ↑x) (hL : 0 < L) (hk : 0 < k) :
+  ¬Diameter102.Graph.Eligible (Diameter102.hang (Diameter102.Cycle.kernel x L R) (Sum.inl (Sum.inr ⟨L - 1, ⋯⟩)) k)
+      (L + ↑x + R)
+'Diameter102.Cycle.tail_end_not_eligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Cycle.kernel_tail_rootAt (q L R k : ℕ) (hq : 0 < q) (hk : 0 < k) (i : Fin L)
+  (he :
+    Diameter102.Graph.Eligible (Diameter102.hang (Diameter102.Cycle.kernel ⟨q, ⋯⟩ L R) (Sum.inl (Sum.inr i)) k)
+      (L + q + R)) :
+  Diameter102.RootAt (↑L + ↑q + ↑R) (↑q) (↑L)
+    (8 * Diameter102.H (Diameter102.Cycle.kernel ⟨q, ⋯⟩ L R) (Sum.inl (Sum.inr i)))
+'Diameter102.Cycle.kernel_tail_rootAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.tail_loses {d n q a : ℕ} {G : SimpleGraph (Fin n)} {r : Fin (d + q)} (hd : 25 ≤ d)
+  (h : Diameter102.Graph.MaximalAt d G) (hq : q = 2 ∨ q = 3) (ha : a + q ≤ d) (hn : d + q < n)
+  (hr : Diameter102.Graph.Realized G d a q q r) (hr' : ↑r < a) : False
+'Diameter102.Graph.tail_loses' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.positive_listed {d n q a : ℕ} {G : SimpleGraph (Fin n)} {r : Fin (d + q)} (hd : 25 ≤ d)
+  (h : Diameter102.Graph.MaximalAt d G) (hq : q = 2 ∨ q = 3) (ha : a + q ≤ d) (hn : d + q < n)
+  (hr : Diameter102.Graph.Realized G d a q q r) : Diameter102.Graph.Listed d G
+'Diameter102.Graph.positive_listed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.shape_listed {d n : ℕ} {G : SimpleGraph (Fin n)} (hd : 25 ≤ d) (h : Diameter102.Graph.MaximalAt d G)
+  (hs : Diameter102.Graph.Shape G d) : Diameter102.Graph.Listed d G
+'Diameter102.Graph.shape_listed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.full_of_shape
+  (hs :
+    ∀ (d n : ℕ),
+      25 ≤ d → d + 2 ≤ n → ∀ (G : SimpleGraph (Fin n)), Diameter102.Graph.MaximalAt d G → Diameter102.Graph.Shape G d) :
+  Diameter102.Graph.Full
+'Diameter102.Graph.full_of_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Pull.original {V W : Type} (D : SimpleGraph V) (E : SimpleGraph W) (p : V) (x : W) : SimpleGraph (V ⊕ W)
+Diameter102.Pull.moved {V W : Type} (D : SimpleGraph V) (E : SimpleGraph W) (p : V) (x : W) : SimpleGraph (V ⊕ W)
+Diameter102.Graph.bridgeSide {V : Type} (G : SimpleGraph V) (p x : V) : Set V
+Diameter102.Graph.bridgeSide_self {V : Type} {G : SimpleGraph V} {p x : V} : p ∈ Diameter102.Graph.bridgeSide G p x
+'Diameter102.Graph.bridgeSide_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.bridgeSide_other {V : Type} {G : SimpleGraph V} {p x : V} (hb : G.IsBridge s(p, x)) :
+  x ∈ (Diameter102.Graph.bridgeSide G p x)ᶜ
+'Diameter102.Graph.bridgeSide_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.bridgeSide_connected {V : Type} (G : SimpleGraph V) (p x : V) :
+  (SimpleGraph.induce (Diameter102.Graph.bridgeSide G p x) G).Connected
+'Diameter102.Graph.bridgeSide_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.bridgeSide_compl {V : Type} {G : SimpleGraph V} {p x : V} (hc : G.Connected)
+  (hb : G.IsBridge s(p, x)) : (Diameter102.Graph.bridgeSide G p x)ᶜ = Diameter102.Graph.bridgeSide G x p
+'Diameter102.Graph.bridgeSide_compl' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.bridgeSide_compl_connected {V : Type} {G : SimpleGraph V} {p x : V} (hc : G.Connected)
+  (hb : G.IsBridge s(p, x)) : (SimpleGraph.induce (Diameter102.Graph.bridgeSide G p x)ᶜ G).Connected
+'Diameter102.Graph.bridgeSide_compl_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.bridgeSide_cross {V : Type} {G : SimpleGraph V} {p x u v : V} (hc : G.Connected)
+  (hb : G.IsBridge s(p, x)) (hu : u ∈ Diameter102.Graph.bridgeSide G p x)
+  (hv : v ∈ (Diameter102.Graph.bridgeSide G p x)ᶜ) : G.Adj u v ↔ u = p ∧ v = x
+'Diameter102.Graph.bridgeSide_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.bridgeSplitIso {V : Type} {G : SimpleGraph V} {p x : V} (hc : G.Connected) (hb : G.IsBridge s(p, x)) :
+  Diameter102.Pull.original (SimpleGraph.induce (Diameter102.Graph.bridgeSide G p x) G)
+      (SimpleGraph.induce (Diameter102.Graph.bridgeSide G p x)ᶜ G) ⟨p, ⋯⟩ ⟨x, ⋯⟩ ≃g
+    G
+Diameter102.Graph.bridgeSplitIso_inl {V : Type} {G : SimpleGraph V} {p x : V} (hc : G.Connected)
+  (hb : G.IsBridge s(p, x)) (z : ↑(Diameter102.Graph.bridgeSide G p x)) :
+  (Diameter102.Graph.bridgeSplitIso hc hb) (Sum.inl z) = ↑z
+'Diameter102.Graph.bridgeSplitIso_inl' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.bridgeSplitIso_inr {V : Type} {G : SimpleGraph V} {p x : V} (hc : G.Connected)
+  (hb : G.IsBridge s(p, x)) (z : ↑(Diameter102.Graph.bridgeSide G p x)ᶜ) :
+  (Diameter102.Graph.bridgeSplitIso hc hb) (Sum.inr z) = ↑z
+'Diameter102.Graph.bridgeSplitIso_inr' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.bridgeSide_support {V : Type} {G : SimpleGraph V} {p x u v : V}
+  (hu : u ∈ Diameter102.Graph.bridgeSide G p x) (w : G.Walk u v) (hw : s(p, x) ∉ w.edges) (z : V) :
+  z ∈ w.support → z ∈ Diameter102.Graph.bridgeSide G p x
+'Diameter102.Graph.bridgeSide_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.bridgeSide_trail {V : Type} {G : SimpleGraph V} {p x u v : V} (hb : G.IsBridge s(p, x))
+  (hu : u ∈ Diameter102.Graph.bridgeSide G p x) (hv : v ∈ Diameter102.Graph.bridgeSide G p x) {w : G.Walk u v}
+  (hw : w.IsTrail) : s(p, x) ∉ w.edges
+'Diameter102.Graph.bridgeSide_trail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.bridgeSide_dist {V : Type} {G : SimpleGraph V} {p x : V} (hc : G.Connected) (hb : G.IsBridge s(p, x))
+  (a b : ↑(Diameter102.Graph.bridgeSide G p x)) :
+  (SimpleGraph.induce (Diameter102.Graph.bridgeSide G p x) G).dist a b = G.dist ↑a ↑b
+'Diameter102.Graph.bridgeSide_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.bridgeSide_orient {V : Type} {G : SimpleGraph V} {p x u v : V} (hc : G.Connected)
+  (hb : G.IsBridge s(p, x)) (w : G.Walk u v) (hw : s(p, x) ∉ w.edges) :
+  ∃ p' x', s(p', x') = s(p, x) ∧ ∀ z ∈ w.support, z ∈ Diameter102.Graph.bridgeSide G p' x'
+'Diameter102.Graph.bridgeSide_orient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.bridgeSide_pair {V : Type} {G : SimpleGraph V} {p x u v : V} (hc : G.Connected)
+  (hb : G.IsBridge s(p, x)) (w : G.Walk u v) (hw : s(p, x) ∉ w.edges) {d : ℕ} (hd : G.dist u v = d) :
+  ∃ p' x',
+    s(p', x') = s(p, x) ∧
+      G.IsBridge s(p', x') ∧
+        ∃ a b, ↑a = u ∧ ↑b = v ∧ (SimpleGraph.induce (Diameter102.Graph.bridgeSide G p' x') G).dist a b = d
+'Diameter102.Graph.bridgeSide_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.bridgeSide_compl_nontrivial {V : Type} {G : SimpleGraph V} {p x : V} (hc : G.Connected)
+  (hb : G.IsBridge s(p, x)) (hx : ¬(G.neighborSet x).Subsingleton) : Nontrivial ↑(Diameter102.Graph.bridgeSide G p x)ᶜ
+'Diameter102.Graph.bridgeSide_compl_nontrivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.bridgeSide_nontrivial_of_dist {V : Type} {G : SimpleGraph V} {p x : V}
+  (a b : ↑(Diameter102.Graph.bridgeSide G p x)) (h : 0 < G.dist ↑a ↑b) :
+  Nontrivial ↑(Diameter102.Graph.bridgeSide G p x)
+'Diameter102.Graph.bridgeSide_nontrivial_of_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.imageCore_bridge {V W : Type} {G : SimpleGraph V} {K : SimpleGraph W}
+  (hG : Diameter102.Graph.OneCycle G) (hK : Diameter102.Graph.OneCycle K) (f : K →g G) (hf : Function.Injective ⇑f)
+  {e : Sym2 V} (he : e ∈ G.edgeSet) (hout : ∀ t ∈ K.edgeSet, Sym2.map (⇑f) t ≠ e) : G.IsBridge e
+'Diameter102.Graph.imageCore_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.imageCore_outer_bridge {V W : Type} {G : SimpleGraph V} {K : SimpleGraph W}
+  (hG : Diameter102.Graph.OneCycle G) (hK : Diameter102.Graph.OneCycle K) (f : K →g G) (hf : Function.Injective ⇑f)
+  {x y : V} (hy : y ∉ Set.range ⇑f) (hxy : G.Adj x y) : G.IsBridge s(x, y)
+'Diameter102.Graph.imageCore_outer_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.imageCore_adj_iff {V W : Type} {G : SimpleGraph V} {K : SimpleGraph W}
+  (hG : Diameter102.Graph.OneCycle G) (hc : K.Connected) (hK : Diameter102.Graph.OneCycle K) (f : K →g G)
+  (hf : Function.Injective ⇑f) {x y : W} : G.Adj (f x) (f y) ↔ K.Adj x y
+'Diameter102.Graph.imageCore_adj_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.imageCoreIso {V W : Type} {G : SimpleGraph V} {K : SimpleGraph W} (hG : Diameter102.Graph.OneCycle G)
+  (hc : K.Connected) (hK : Diameter102.Graph.OneCycle K) (f : K →g G) (hf : Function.Injective ⇑f) :
+  SimpleGraph.induce (Set.range ⇑f) G ≃g K
+Diameter102.Graph.imageCoreIso_symm_apply {V W : Type} {G : SimpleGraph V} {K : SimpleGraph W}
+  (hG : Diameter102.Graph.OneCycle G) (hc : K.Connected) (hK : Diameter102.Graph.OneCycle K) (f : K →g G)
+  (hf : Function.Injective ⇑f) (x : W) : (Diameter102.Graph.imageCoreIso hG hc hK f hf).symm x = ⟨f x, ⋯⟩
+'Diameter102.Graph.imageCoreIso_symm_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.imageCore_reach {V W : Type} {G : SimpleGraph V} {K : SimpleGraph W} (hc : K.Connected) (f : K →g G)
+  {p x y : V} (hp : p ∈ Set.range ⇑f) (hx : x ∉ Set.range ⇑f) (hy : y ∈ Set.range ⇑f) :
+  (G.deleteEdges {s(p, x)}).Reachable p y
+'Diameter102.Graph.imageCore_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.imageCore_leaves {V W : Type} {G : SimpleGraph V} {K : SimpleGraph W} {d : ℕ} (hc : G.Connected)
+  (hG : Diameter102.Graph.OneCycle G) (hk : K.Connected) (hK : Diameter102.Graph.OneCycle K) (f : K →g G)
+  (hf : Function.Injective ⇑f) (hb : Diameter102.Graph.NoBranch G d) {u v : V} (hu : u ∈ Set.range ⇑f)
+  (hv : v ∈ Set.range ⇑f) (hpair : G.dist u v = d) (x : V) : x ∉ Set.range ⇑f → (G.neighborSet x).Subsingleton
+'Diameter102.Graph.imageCore_leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.MaximalAt.compare {n d : ℕ} {M : SimpleGraph (Fin n)} {V : Type} {G : SimpleGraph V} [Finite V]
+  (hm : Diameter102.Graph.MaximalAt d M) (hc : Nat.card V = n) (hg : Diameter102.Graph.Eligible G d) :
+  Diameter102.Graph.count G ≤ Diameter102.Graph.count M
+'Diameter102.Graph.MaximalAt.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.MaximalAt.same_root {n d a b : ℕ} {M : SimpleGraph (Fin n)} {V : Type} {G : SimpleGraph V} [Finite V]
+  {x y : V} (hm : Diameter102.Graph.MaximalAt d M) (hd : 2 ≤ d)
+  (e : M ≃g Diameter102.hang (Diameter102.hang G x a) (Sum.inl y) b) (ha : 0 < a) (hb : 0 < b) (hD : d ≤ G.diam) : x = y
+'Diameter102.Graph.MaximalAt.same_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.MaximalAt.same_root_pair {n d a b : ℕ} {M : SimpleGraph (Fin n)} {V : Type} {G : SimpleGraph V}
+  [Finite V] {x y : V} (hm : Diameter102.Graph.MaximalAt d M) (hd : 2 ≤ d)
+  (e : M ≃g Diameter102.hang (Diameter102.hang G x a) (Sum.inl y) b) (ha : 0 < a) (hb : 0 < b) (u v : V)
+  (hp :
+    (Diameter102.hang (Diameter102.hang G x a) (Sum.inl y) b).dist (Sum.inl (Sum.inl u)) (Sum.inl (Sum.inl v)) = d) :
+  x = y
+'Diameter102.Graph.MaximalAt.same_root_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.attachLeaves {V L : Type} (G : SimpleGraph V) (r : L → V) : SimpleGraph (V ⊕ L)
+Diameter102.Graph.dist_transport {V : Type} {G : SimpleGraph V} {W : Type} {F : SimpleGraph W} (e : G ≃g F)
+  (hc : G.Connected) (x y : V) : F.dist (e x) (e y) = G.dist x y
+'Diameter102.Graph.dist_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.MaximalAt.leaves_constant_pair {n d : ℕ} {M : SimpleGraph (Fin n)} {V L : Type} {G : SimpleGraph V}
+  [Finite V] [Finite L] {r : L → V} (hm : Diameter102.Graph.MaximalAt d M) (hd : 2 ≤ d)
+  (e : M ≃g Diameter102.Graph.attachLeaves G r) (u v : V)
+  (hp : (Diameter102.Graph.attachLeaves G r).dist (Sum.inl u) (Sum.inl v) = d) (i j : L) : r i = r j
+'Diameter102.Graph.MaximalAt.leaves_constant_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.dist_le_attachLeaves {V L : Type} {G : SimpleGraph V} {r : L → V}
+  (hc : (Diameter102.Graph.attachLeaves G r).Connected) (u v : V) :
+  G.dist u v ≤ (Diameter102.Graph.attachLeaves G r).dist (Sum.inl u) (Sum.inl v)
+'Diameter102.Graph.dist_le_attachLeaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.MaximalAt.leaves_constant {n d : ℕ} {M : SimpleGraph (Fin n)} {V L : Type} {G : SimpleGraph V}
+  [Finite V] [Finite L] {r : L → V} (hm : Diameter102.Graph.MaximalAt d M) (hd : 2 ≤ d)
+  (e : M ≃g Diameter102.Graph.attachLeaves G r) (hD : d ≤ G.diam) (i j : L) : r i = r j
+'Diameter102.Graph.MaximalAt.leaves_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.attachLeavesHangIso {V L : Type} [Finite L] {r : L → V} (G : SimpleGraph V) (x : V)
+  (hr : ∀ (i : L), r i = x) {k : ℕ} (hk : Nat.card L = k) : Diameter102.Graph.attachLeaves G r ≃g Diameter102.hang G x k
+Diameter102.Graph.MaximalAt.concentrate_pair {n d : ℕ} {M : SimpleGraph (Fin n)} {V L : Type} {G : SimpleGraph V}
+  [Finite V] [Finite L] {r : L → V} (hm : Diameter102.Graph.MaximalAt d M) (hd : 2 ≤ d)
+  (e : M ≃g Diameter102.Graph.attachLeaves G r) (u v : V)
+  (hp : (Diameter102.Graph.attachLeaves G r).dist (Sum.inl u) (Sum.inl v) = d) :
+  ∃ x, (∀ (i : L), r i = x) ∧ Nonempty (M ≃g Diameter102.hang G x (n - Nat.card V))
+'Diameter102.Graph.MaximalAt.concentrate_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.inducedLeavesIso {V : Type} {G : SimpleGraph V} {s : Set V} {r : ↑sᶜ → ↑s}
+  (hr : ∀ (i : ↑sᶜ) (z : V), G.Adj (↑i) z ↔ z = ↑(r i)) : Diameter102.Graph.attachLeaves (SimpleGraph.induce s G) r ≃g G
+Diameter102.Graph.MaximalAt.concentrate_induce {n d : ℕ} {M : SimpleGraph (Fin n)}
+  (hm : Diameter102.Graph.MaximalAt d M) (hd : 2 ≤ d) {s : Set (Fin n)} (u v : ↑s) (hp : M.dist ↑u ↑v = d)
+  (hleaf : ∀ i ∉ s, ∃ x ∈ s, ∀ (z : Fin n), M.Adj i z ↔ z = x) :
+  ∃ x,
+    (∀ i ∉ s, ∀ (z : Fin n), M.Adj i z ↔ z = ↑x) ∧
+      Nonempty (M ≃g Diameter102.hang (SimpleGraph.induce s M) x (n - Nat.card ↑s))
+'Diameter102.Graph.MaximalAt.concentrate_induce' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.MaximalAt.concentrate_model {n d a j l : ℕ} {M : SimpleGraph (Fin n)}
+  (hm : Diameter102.Graph.MaximalAt d M) (hd : 2 ≤ d) {s : Set (Fin n)} (u v : ↑s) (hp : M.dist ↑u ↑v = d)
+  (hleaf : ∀ i ∉ s, ∃ x ∈ s, ∀ (z : Fin n), M.Adj i z ↔ z = x)
+  (e : SimpleGraph.induce s M ≃g Diameter102.Graph.model (d + l) d a j l) :
+  d + l ≤ n ∧ ∃ x, Nonempty (M ≃g Diameter102.hang (Diameter102.Graph.model (d + l) d a j l) x (n - (d + l)))
+'Diameter102.Graph.MaximalAt.concentrate_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.leaves_point_into {V : Type} {G : SimpleGraph V} (hc : G.Connected) {s : Set V} (u : ↑s)
+  (h : ∀ w ∉ s, (G.neighborSet w).Subsingleton) (i : V) : i ∉ s → ∃ x ∈ s, ∀ (z : V), G.Adj i z ↔ z = x
+'Diameter102.Graph.leaves_point_into' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.MaximalAt.shape_of_induce {n d a j l : ℕ} {M : SimpleGraph (Fin n)}
+  (hm : Diameter102.Graph.MaximalAt d M) (hd : 2 ≤ d) {s : Set (Fin n)} (u v : ↑s) (hp : M.dist ↑u ↑v = d)
+  (hleaf : ∀ i ∉ s, (M.neighborSet i).Subsingleton)
+  (e : SimpleGraph.induce s M ≃g Diameter102.Graph.model (d + l) d a j l) (hl : 2 ≤ l) (hj : j ≤ l) (hg : 3 ≤ j + l)
+  (ha : a + j ≤ d) : Diameter102.Graph.Shape M d
+'Diameter102.Graph.MaximalAt.shape_of_induce' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Pull.attach {V W : Type} (D : SimpleGraph V) (F : SimpleGraph W) (p : V) (K : W → Prop) :
+  SimpleGraph (V ⊕ W)
+Diameter102.Pull.supported {W : Type} (F : SimpleGraph W) (K : W → Prop) : Set (Set W)
+Diameter102.Pull.yes {V : Type} (D : SimpleGraph V) (p : V) : Set (Set V)
+Diameter102.Pull.no {V : Type} (D : SimpleGraph V) (p : V) : Set (Set V)
+Diameter102.Pull.pair {V W : Type} (s : Set V) (t : Set W) : Set (V ⊕ W)
+Diameter102.Pull.lmem {V W : Type} {s : Set V} {t : Set W} {u : V} : Sum.inl u ∈ Diameter102.Pull.pair s t ↔ u ∈ s
+'Diameter102.Pull.lmem' depends on axioms: [propext, Quot.sound]
+Diameter102.Pull.rmem {V W : Type} {s : Set V} {t : Set W} {w : W} : Sum.inr w ∈ Diameter102.Pull.pair s t ↔ w ∈ t
+'Diameter102.Pull.rmem' depends on axioms: [propext, Quot.sound]
+Diameter102.Pull.left_conn {V W : Type} {D : SimpleGraph V} {F : SimpleGraph W} {p : V} {K : W → Prop} {s : Set V}
+  {t : Set W} (hc : (SimpleGraph.induce (Diameter102.Pull.pair s t) (Diameter102.Pull.attach D F p K)).Connected)
+  (hs : s.Nonempty) : (SimpleGraph.induce s D).Connected
+'Diameter102.Pull.left_conn' depends on axioms: [propext, Quot.sound]
+Diameter102.Pull.right_only {V W : Type} {D : SimpleGraph V} {F : SimpleGraph W} {p : V} {K : W → Prop} {t : Set W}
+  (hc : (SimpleGraph.induce (Diameter102.Pull.pair ∅ t) (Diameter102.Pull.attach D F p K)).Connected) :
+  (SimpleGraph.induce t F).Connected
+'Diameter102.Pull.right_only' depends on axioms: [propext, Quot.sound]
+Diameter102.Pull.left_avoid {V W : Type} {D : SimpleGraph V} {F : SimpleGraph W} {p : V} {K : W → Prop} {s : Set V}
+  {t : Set W} (hc : (SimpleGraph.induce (Diameter102.Pull.pair s t) (Diameter102.Pull.attach D F p K)).Connected)
+  (hs : s.Nonempty) (hp : p ∉ s) : t = ∅
+'Diameter102.Pull.left_avoid' depends on axioms: [propext, Quot.sound]
+Diameter102.Pull.need_support {V W : Type} {D : SimpleGraph V} {F : SimpleGraph W} {p : V} {K : W → Prop} {s : Set V}
+  {t : Set W} (hc : (SimpleGraph.induce (Diameter102.Pull.pair s t) (Diameter102.Pull.attach D F p K)).Connected)
+  (hp : p ∈ s) : t ∈ Diameter102.Pull.supported F K
+'Diameter102.Pull.need_support' depends on axioms: [propext, Quot.sound]
+Diameter102.Pull.enough_support {V W : Type} {D : SimpleGraph V} {F : SimpleGraph W} {p : V} {K : W → Prop} {s : Set V}
+  {t : Set W} (hs : s ∈ Diameter102.Pull.yes D p) (ht : t ∈ Diameter102.Pull.supported F K) :
+  (SimpleGraph.induce (Diameter102.Pull.pair s t) (Diameter102.Pull.attach D F p K)).Connected
+'Diameter102.Pull.enough_support' depends on axioms: [propext, Quot.sound]
+Diameter102.Pull.enough_left {V W : Type} {D : SimpleGraph V} {F : SimpleGraph W} {p : V} {K : W → Prop} {s : Set V}
+  (hs : s ∈ Diameter102.Cycle.connSets D) :
+  (SimpleGraph.induce (Diameter102.Pull.pair s ∅) (Diameter102.Pull.attach D F p K)).Connected
+'Diameter102.Pull.enough_left' depends on axioms: [propext, Quot.sound]
+Diameter102.Pull.enough_right {V W : Type} {D : SimpleGraph V} {F : SimpleGraph W} {p : V} {K : W → Prop} {t : Set W}
+  (ht : t ∈ Diameter102.Cycle.connSets F) :
+  (SimpleGraph.induce (Diameter102.Pull.pair ∅ t) (Diameter102.Pull.attach D F p K)).Connected
+'Diameter102.Pull.enough_right' depends on axioms: [propext, Quot.sound]
+Diameter102.Pull.attach_pair {V W : Type} {D : SimpleGraph V} {F : SimpleGraph W} {p : V} {K : W → Prop} {s : Set V}
+  {t : Set W} :
+  (SimpleGraph.induce (Diameter102.Pull.pair s t) (Diameter102.Pull.attach D F p K)).Connected ↔
+    (s, t) ∈
+      {∅} ×ˢ Diameter102.Cycle.connSets F ∪
+        (Diameter102.Pull.no D p ×ˢ {∅} ∪ Diameter102.Pull.yes D p ×ˢ Diameter102.Pull.supported F K)
+'Diameter102.Pull.attach_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Pull.attach_sets {V W : Type} (D : SimpleGraph V) (F : SimpleGraph W) (p : V) (K : W → Prop) :
+  Diameter102.Cycle.connSets (Diameter102.Pull.attach D F p K) =
+    ⇑Set.sumEquiv.symm ''
+      ({∅} ×ˢ Diameter102.Cycle.connSets F ∪
+        (Diameter102.Pull.no D p ×ˢ {∅} ∪ Diameter102.Pull.yes D p ×ˢ Diameter102.Pull.supported F K))
+'Diameter102.Pull.attach_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Pull.N_eq {V : Type} (D : SimpleGraph V) : Diameter102.N D = ↑(Diameter102.Cycle.connSets D).ncard
+'Diameter102.Pull.N_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Pull.yes_eq {V : Type} (D : SimpleGraph V) (p : V) : ↑(Diameter102.Pull.yes D p).ncard = Diameter102.H D p
+'Diameter102.Pull.yes_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Pull.empty_not {V : Type} (D : SimpleGraph V) : ∅ ∉ Diameter102.Cycle.connSets D
+'Diameter102.Pull.empty_not' depends on axioms: [propext, Quot.sound]
+Diameter102.Pull.no_eq {V : Type} (D : SimpleGraph V) (p : V) [Finite V] :
+  ↑(Diameter102.Pull.no D p).ncard = Diameter102.N D - Diameter102.H D p
+'Diameter102.Pull.no_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Pull.N_attach {V W : Type} (D : SimpleGraph V) (F : SimpleGraph W) (p : V) (K : W → Prop) [Finite V]
+  [Finite W] :
+  Diameter102.N (Diameter102.Pull.attach D F p K) =
+    Diameter102.N F +
+      (Diameter102.N D - Diameter102.H D p + Diameter102.H D p * ↑(Diameter102.Pull.supported F K).ncard)
+'Diameter102.Pull.N_attach' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Pull.original_support {W : Type} (E : SimpleGraph W) (x : W) :
+  (Diameter102.Pull.supported E fun w => w = x) = insert ∅ (Diameter102.Pull.yes E x)
+'Diameter102.Pull.original_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Pull.N_original {V W : Type} (D : SimpleGraph V) (E : SimpleGraph W) (p : V) [Finite V] [Finite W] (x : W) :
+  Diameter102.N (Diameter102.Pull.original D E p x) =
+    Diameter102.N D + Diameter102.N E + Diameter102.H D p * Diameter102.H E x
+'Diameter102.Pull.N_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Pull.trim {W : Type} (E : SimpleGraph W) (x : W) : SimpleGraph W
+Diameter102.Pull.trim_sets {W : Type} (E : SimpleGraph W) (x : W) :
+  Diameter102.Cycle.connSets (Diameter102.Pull.trim E x) = insert {x} (Diameter102.Pull.no E x)
+'Diameter102.Pull.trim_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Pull.N_trim {W : Type} (E : SimpleGraph W) [Finite W] (x : W) :
+  Diameter102.N (Diameter102.Pull.trim E x) = Diameter102.N E - Diameter102.H E x + 1
+'Diameter102.Pull.N_trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Pull.moved_support_iff {W : Type} (E : SimpleGraph W) (x : W) (t : Set W) :
+  (t ∈ Diameter102.Pull.supported (Diameter102.Pull.trim E x) fun w => w = x ∨ E.Adj x w) ↔
+    (SimpleGraph.induce (insert x t) E).Connected
+'Diameter102.Pull.moved_support_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Pull.erase {W : Type} (x : W) (t : Set W) : Set W
+Diameter102.Pull.insert_erase {W : Type} (x : W) {t : Set W} (ht : x ∈ t) : insert x (Diameter102.Pull.erase x t) = t
+'Diameter102.Pull.insert_erase' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Pull.moved_support {W : Type} (E : SimpleGraph W) (x : W) :
+  (Diameter102.Pull.supported (Diameter102.Pull.trim E x) fun w => w = x ∨ E.Adj x w) =
+    Diameter102.Pull.yes E x ∪ Diameter102.Pull.erase x '' Diameter102.Pull.yes E x
+'Diameter102.Pull.moved_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Pull.moved_support_card {W : Type} (E : SimpleGraph W) [Finite W] (x : W) :
+  ↑(Diameter102.Pull.supported (Diameter102.Pull.trim E x) fun w => w = x ∨ E.Adj x w).ncard = 2 * Diameter102.H E x
+'Diameter102.Pull.moved_support_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Pull.N_moved {V W : Type} (D : SimpleGraph V) (E : SimpleGraph W) (p : V) [Finite V] [Finite W] (x : W) :
+  Diameter102.N (Diameter102.Pull.moved D E p x) =
+    Diameter102.N D - Diameter102.H D p + (Diameter102.N E - Diameter102.H E x) + 1 +
+      2 * Diameter102.H D p * Diameter102.H E x
+'Diameter102.Pull.N_moved' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Pull.gain {V W : Type} (D : SimpleGraph V) (E : SimpleGraph W) (p : V) [Finite V] [Finite W] (x : W) :
+  Diameter102.N (Diameter102.Pull.moved D E p x) - Diameter102.N (Diameter102.Pull.original D E p x) =
+    (Diameter102.H D p - 1) * (Diameter102.H E x - 1)
+'Diameter102.Pull.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Pull.strict_of_H {V W : Type} (D : SimpleGraph V) (E : SimpleGraph W) (p : V) [Finite V] [Finite W] (x : W)
+  (hp : 2 ≤ Diameter102.H D p) (hx : 2 ≤ Diameter102.H E x) :
+  Diameter102.N (Diameter102.Pull.original D E p x) < Diameter102.N (Diameter102.Pull.moved D E p x)
+'Diameter102.Pull.strict_of_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Pull.two_le_H {V : Type} (D : SimpleGraph V) (p : V) [Finite V] [Nontrivial V] (hD : D.Connected) :
+  2 ≤ Diameter102.H D p
+'Diameter102.Pull.two_le_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Pull.N_strict {V W : Type} (D : SimpleGraph V) (E : SimpleGraph W) (p : V) [Finite V] [Finite W] (x : W)
+  [Nontrivial V] [Nontrivial W] (hD : D.Connected) (hE : E.Connected) :
+  Diameter102.N (Diameter102.Pull.original D E p x) < Diameter102.N (Diameter102.Pull.moved D E p x)
+'Diameter102.Pull.N_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Pull.count_original {V W : Type} (D : SimpleGraph V) (E : SimpleGraph W) (p : V) [Finite V] [Finite W]
+  (x : W) :
+  ↑(Diameter102.Graph.count (Diameter102.Pull.original D E p x)) =
+    ↑(Diameter102.Graph.count D) + ↑(Diameter102.Graph.count E) + Diameter102.H D p * Diameter102.H E x
+'Diameter102.Pull.count_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Pull.count_moved {V W : Type} (D : SimpleGraph V) (E : SimpleGraph W) (p : V) [Finite V] [Finite W]
+  (x : W) :
+  ↑(Diameter102.Graph.count (Diameter102.Pull.moved D E p x)) =
+    ↑(Diameter102.Graph.count D) - Diameter102.H D p + (↑(Diameter102.Graph.count E) - Diameter102.H E x) + 1 +
+      2 * Diameter102.H D p * Diameter102.H E x
+'Diameter102.Pull.count_moved' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Pull.count_strict {V W : Type} (D : SimpleGraph V) (E : SimpleGraph W) (p : V) [Finite V] [Finite W] (x : W)
+  [Nontrivial V] [Nontrivial W] (hD : D.Connected) (hE : E.Connected) :
+  Diameter102.Graph.count (Diameter102.Pull.original D E p x) < Diameter102.Graph.count (Diameter102.Pull.moved D E p x)
+'Diameter102.Pull.count_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Pull.original_components {V W : Type} (D : SimpleGraph V) (E : SimpleGraph W) (p : V) (x : W)
+  (h : (Diameter102.Pull.original D E p x).Connected) : D.Connected ∧ E.Connected
+'Diameter102.Pull.original_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Pull.count_strict_of_connected {V W : Type} (D : SimpleGraph V) (E : SimpleGraph W) (p : V) [Finite V]
+  [Finite W] (x : W) [Nontrivial V] [Nontrivial W] (h : (Diameter102.Pull.original D E p x).Connected) :
+  Diameter102.Graph.count (Diameter102.Pull.original D E p x) < Diameter102.Graph.count (Diameter102.Pull.moved D E p x)
+'Diameter102.Pull.count_strict_of_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Pull.moved_edges {V W : Type} (D : SimpleGraph V) (E : SimpleGraph W) (p : V) (x : W) :
+  Nat.card ↑(Diameter102.Pull.moved D E p x).edgeSet = Nat.card ↑(Diameter102.Pull.original D E p x).edgeSet
+'Diameter102.Pull.moved_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Pull.moved_connected {V W : Type} (D : SimpleGraph V) (E : SimpleGraph W) (p : V) (x : W)
+  (h : (Diameter102.Pull.original D E p x).Connected) : (Diameter102.Pull.moved D E p x).Connected
+'Diameter102.Pull.moved_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Pull.moved_dist_left {V W : Type} (D : SimpleGraph V) (E : SimpleGraph W) (p : V) (x : W)
+  (h : (Diameter102.Pull.original D E p x).Connected) (u v : V) :
+  (Diameter102.Pull.moved D E p x).dist (Sum.inl u) (Sum.inl v) = D.dist u v
+'Diameter102.Pull.moved_dist_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Pull.left_dist_eq {V W : Type} (D : SimpleGraph V) (E : SimpleGraph W) (p : V) (x : W)
+  (h : (Diameter102.Pull.original D E p x).Connected) (u v : V) :
+  (Diameter102.Pull.moved D E p x).dist (Sum.inl u) (Sum.inl v) =
+    (Diameter102.Pull.original D E p x).dist (Sum.inl u) (Sum.inl v)
+'Diameter102.Pull.left_dist_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Pull.moved_dist_le {V W : Type} (D : SimpleGraph V) (E : SimpleGraph W) (p : V) (x : W) [Finite V]
+  [Finite W] (h : (Diameter102.Pull.original D E p x).Connected) (u v : V ⊕ W) :
+  (Diameter102.Pull.moved D E p x).dist u v ≤ (Diameter102.Pull.original D E p x).diam
+'Diameter102.Pull.moved_dist_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Pull.moved_diam_le {V W : Type} (D : SimpleGraph V) (E : SimpleGraph W) (p : V) (x : W) [Finite V]
+  [Finite W] (h : (Diameter102.Pull.original D E p x).Connected) :
+  (Diameter102.Pull.moved D E p x).diam ≤ (Diameter102.Pull.original D E p x).diam
+'Diameter102.Pull.moved_diam_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Pull.moved_one {V W : Type} (D : SimpleGraph V) (E : SimpleGraph W) (p : V) (x : W) [Finite V] [Finite W]
+  (h : (Diameter102.Pull.original D E p x).Connected)
+  (hc : Diameter102.Graph.OneCycle (Diameter102.Pull.original D E p x)) :
+  Diameter102.Graph.OneCycle (Diameter102.Pull.moved D E p x)
+'Diameter102.Pull.moved_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Pull.moved_eligible {V W : Type} (D : SimpleGraph V) (E : SimpleGraph W) (p : V) (x : W) [Finite V]
+  [Finite W] {d : ℕ} (h : Diameter102.Graph.Eligible (Diameter102.Pull.original D E p x) d) (u v : V)
+  (hp : (Diameter102.Pull.original D E p x).dist (Sum.inl u) (Sum.inl v) = d) :
+  Diameter102.Graph.Eligible (Diameter102.Pull.moved D E p x) d
+'Diameter102.Pull.moved_eligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Pull.moved_eligible_left {V W : Type} (D : SimpleGraph V) (E : SimpleGraph W) (p : V) (x : W) [Finite V]
+  [Finite W] {d : ℕ} (h : Diameter102.Graph.Eligible (Diameter102.Pull.original D E p x) d) (u v : V)
+  (hp : D.dist u v = d) : Diameter102.Graph.Eligible (Diameter102.Pull.moved D E p x) d
+'Diameter102.Pull.moved_eligible_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Pull.pull_improves {V W : Type} (D : SimpleGraph V) (E : SimpleGraph W) (p : V) (x : W) [Finite V]
+  [Finite W] [Nontrivial W] {d : ℕ} (hd : 0 < d) (h : Diameter102.Graph.Eligible (Diameter102.Pull.original D E p x) d)
+  (u v : V) (hp : (Diameter102.Pull.original D E p x).dist (Sum.inl u) (Sum.inl v) = d) :
+  Diameter102.Graph.Eligible (Diameter102.Pull.moved D E p x) d ∧
+    Diameter102.Graph.count (Diameter102.Pull.original D E p x) <
+      Diameter102.Graph.count (Diameter102.Pull.moved D E p x)
+'Diameter102.Pull.pull_improves' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Pull.right_subsingleton {V W : Type} (D : SimpleGraph V) (E : SimpleGraph W) (p : V) (x : W) [Finite V]
+  [Finite W] {d : ℕ} (hd : 0 < d) (h : Diameter102.Graph.Eligible (Diameter102.Pull.original D E p x) d) (u v : V)
+  (hp : (Diameter102.Pull.original D E p x).dist (Sum.inl u) (Sum.inl v) = d)
+  (hm :
+    ∀ (F : SimpleGraph (V ⊕ W)),
+      Diameter102.Graph.Eligible F d →
+        Diameter102.Graph.count F ≤ Diameter102.Graph.count (Diameter102.Pull.original D E p x)) :
+  Subsingleton W
+'Diameter102.Pull.right_subsingleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.maximal_no_branch {d n : ℕ} {G : SimpleGraph (Fin n)} (hd : 0 < d)
+  (hm : Diameter102.Graph.MaximalAt d G) : Diameter102.Graph.NoBranch G d
+'Diameter102.Graph.maximal_no_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.bare_connected {d a j l : ℕ} (hl : 2 ≤ l) (ha : a + j ≤ d) :
+  (Diameter102.Graph.model (d + l) d a j l).Connected
+'Diameter102.Graph.bare_connected' depends on axioms: [propext, Quot.sound]
+Diameter102.Graph.maximal_shape {d n : ℕ} {G : SimpleGraph (Fin n)} (hd : 25 ≤ d)
+  (hm : Diameter102.Graph.MaximalAt d G) : Diameter102.Graph.Shape G d
+'Diameter102.Graph.maximal_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.main : Diameter102.Graph.Full
+'Diameter102.Graph.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.printed (d : ℤ) (m : ℕ) : ℤ
+def Diameter102.Graph.printed : ℤ → ℕ → ℤ :=
+fun d m =>
+  have e := d % 2;
+  have t := (d - 1) / 2;
+  if m = 2 then 2 * (4 * d ^ 2 + 14 * d + 8 - 2 * e)
+  else
+    2 * (8 * d ^ 2 + 18 * d - 2 - 6 * (2 * t - d + 3) ^ 2) + (2 ^ (m - 3) - 1) * 2 * (7 * d ^ 2 + 4 * d - 3 * e) +
+        8 * ↑(m - 3) +
+      8 * e * max 0 (8 - 2 ^ (m - 2))
+Diameter102.Graph.printed_exact (d : ℤ) (m : ℕ) (hm : 2 ≤ m) : Diameter102.optimum d m = Diameter102.Graph.printed d m
+'Diameter102.Graph.printed_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter102.Graph.Original : Prop
+def Diameter102.Graph.Original : Prop :=
+Diameter102.Graph.Full ∧ ∀ (d m : ℕ), 25 ≤ d → 2 ≤ m → Diameter102.optimum (↑d) m = Diameter102.Graph.printed (↑d) m
+Diameter102.Graph.verified : Diameter102.Graph.Original
+'Diameter102.Graph.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 326 theorems
+Replaying CoreBounds
+replaying CoreBounds
+Checked CoreBounds
+Replaying EqualArcs
+replaying EqualArcs
+Checked EqualArcs
+Replaying SixCycle
+replaying SixCycle
+Checked SixCycle
+Replaying Classification
+replaying Classification
+Checked Classification
+Replaying CountBridge
+replaying CountBridge
+Checked CountBridge
+Replaying Target
+replaying Target
+Checked Target
+Replaying Unique
+replaying Unique
+Checked Unique
+Replaying EdgeCount
+replaying EdgeCount
+Checked EdgeCount
+Replaying CycleIntervals
+replaying CycleIntervals
+Checked CycleIntervals
+Replaying TwoTails
+replaying TwoTails
+Checked TwoTails
+Replaying ConnectedIntervals
+replaying ConnectedIntervals
+Checked ConnectedIntervals
+Replaying ConnectedTails
+replaying ConnectedTails
+Checked ConnectedTails
+Replaying Leaf
+replaying Leaf
+Checked Leaf
+Replaying ModelLeaf
+replaying ModelLeaf
+Checked ModelLeaf
+Replaying Label
+replaying Label
+Checked Label
+Replaying GraphCards
+replaying GraphCards
+Checked GraphCards
+Replaying ModelTransport
+replaying ModelTransport
+Checked ModelTransport
+Replaying ModelDiam
+replaying ModelDiam
+Checked ModelDiam
+Replaying Tie
+replaying Tie
+Checked Tie
+Replaying Eligible
+replaying Eligible
+Checked Eligible
+Replaying CoreMap
+replaying CoreMap
+Checked CoreMap
+Replaying Attain
+replaying Attain
+Checked Attain
+Replaying Spine
+replaying Spine
+Checked Spine
+Replaying Border
+replaying Border
+Checked Border
+Replaying Ear
+replaying Ear
+Checked Ear
+Replaying Embed
+replaying Embed
+Checked Embed
+Replaying Reflection
+replaying Reflection
+Checked Reflection
+Replaying Move
+replaying Move
+Checked Move
+Replaying HangLegal
+replaying HangLegal
+Checked HangLegal
+Replaying Win
+replaying Win
+Checked Win
+Replaying ArcCards
+replaying ArcCards
+Checked ArcCards
+Replaying Roots
+replaying Roots
+Checked Roots
+Replaying TailRoot
+replaying TailRoot
+Checked TailRoot
+Replaying Shape
+replaying Shape
+Checked Shape
+Replaying Pull
+replaying Pull
+Checked Pull
+Replaying BridgeSplit
+replaying BridgeSplit
+Checked BridgeSplit
+Replaying ImageCore
+replaying ImageCore
+Checked ImageCore
+Replaying Concentration
+replaying Concentration
+Checked Concentration
+Replaying ConcentrateCore
+replaying ConcentrateCore
+Checked ConcentrateCore
+Replaying PullCounts
+replaying PullCounts
+Checked PullCounts
+Replaying PullLegal
+replaying PullLegal
+Checked PullLegal
+Replaying Main
+replaying Main
+Checked Main
+Replaying Formula
+replaying Formula
+Checked Formula
+Replaying Claim
+replaying Claim
+Checked Claim
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+plausible b7eb3304aeae834b12dda98993a37f6a41f6f0bb
+LeanSearchClient 5f4d51b81cbd3f6b32b156bfad9056621a040404
+importGraph 16f02aa7642864af59f1ff0e384a015994db9118
+proofwidgets 4be2e3d5087eeb272cf5a8853b8f9dd025ef5957
+aesop 3448c0bcc5ce01b2d1546e483ec3620e32df3d0e
+Qq 92c15be17b7caf78c2ad767ec40f89052d908d81
+batteries 4488d40d070b9700d4d5a6aa342f0d40c31b2a2d
+Cli 6130a47896ce867c6a4a55373441e59e565bad0f
+Replay complete for 44 modules
